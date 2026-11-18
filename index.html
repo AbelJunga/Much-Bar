@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MuchBar Gestão Web v1.0.15-->
+<!-- MuchBar Gestão Web v1.0.16-->
 <html lang="pt-PT" class="h-full bg-gray-950 text-gray-100">
 <head>
     <meta charset="UTF-8">
@@ -255,6 +255,64 @@
             }
         }
     </style>
+<style id="ms-v0131-login-mobile-e-fecho">
+/* v0.13.1: o botão de entrada deve continuar alcançável em ecrãs pequenos. */
+#tela-login {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  width: 100%;
+  height: auto;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+#tela-login .login-card { flex: 0 0 auto; margin: auto; }
+@media (max-width: 639px) {
+  #tela-login {
+    align-items: center;
+    justify-content: flex-start !important;
+    padding: 10px 12px calc(18px + env(safe-area-inset-bottom)) !important;
+  }
+  #tela-login .login-card { overflow: visible !important; border-radius: 18px; }
+  #tela-login .login-brand-panel { padding: 10px 12px 8px !important; }
+  #tela-login .ms-company-large { width: 54px; height: 54px; font-size: 32px; margin-bottom: 5px; border-radius: 14px; }
+  #tela-login .brand-logo-full { max-height: 4.5rem !important; }
+  #tela-login .login-card > div:nth-child(2) { padding: 12px 14px 16px !important; }
+  #btn-login-func { min-height: 48px; }
+  #tela-login .login-field input { font-size: 16px !important; }
+}
+/* Diálogo do fecho: acessível também em telemóveis baixos e com área segura. */
+#modal-opcoes-fecho.hidden { display:none!important; }
+#modal-opcoes-fecho { z-index: 90; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; }
+#modal-opcoes-fecho .ms-fecho-card { max-height: calc(100dvh - 28px); overflow-y: auto; width: 100%; max-width: 420px; }
+#modal-opcoes-fecho button { min-height: 48px; }
+</style><style id="ms-estilo-recibos">
+/* v0.13: recibos simples para impressoras térmicas 58/80 mm via browser. */
+#ms-recibo-impressao{display:none}
+@media print{
+  @page{margin:3mm;size:auto}
+  html:has(body.mb-print-recibo),body.mb-print-recibo{height:auto!important;overflow:visible!important;display:block!important;width:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  body.mb-print-recibo>*:not(#ms-recibo-impressao){display:none!important}
+  body.mb-print-recibo #ms-recibo-impressao{display:block!important;position:static!important;width:72mm!important;max-width:100%!important;margin:0 auto!important;padding:2mm!important;background:#fff!important;color:#000!important;font:10pt/1.35 Arial,sans-serif!important;box-sizing:border-box!important;word-break:break-word!important}
+  #ms-recibo-impressao h1{font-size:13pt;font-weight:700;text-align:center;margin:0 0 4mm}
+  #ms-recibo-impressao p{margin:1.5mm 0}
+  #ms-recibo-impressao hr{border:0;border-top:1px dashed #222;margin:3mm 0}
+  #ms-recibo-impressao table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}
+  #ms-recibo-impressao th{text-align:left;border-bottom:1px solid #555;padding:1mm 0}
+  #ms-recibo-impressao th:nth-child(1){width:48%}
+  #ms-recibo-impressao th:nth-child(2){width:13%;text-align:right}
+  #ms-recibo-impressao th:nth-child(3){width:39%;text-align:right}
+  #ms-recibo-impressao td{vertical-align:top;padding:1mm 1mm 1mm 0}
+  #ms-recibo-impressao .ms-r-dir{text-align:right}
+  #ms-recibo-impressao .ms-r-centro{text-align:center}
+  #ms-recibo-impressao .ms-r-total{text-align:right;font-weight:700;font-size:12pt}
+  #ms-recibo-impressao .ms-r-fim{margin-top:5mm}
+  #ms-recibo-impressao .ms-r-legal{font-size:8pt;color:#333}
+}
+</style>
+<style>#sistema-conteudo [id^="aba-"].hidden{display:none!important}button:disabled{opacity:.55;cursor:wait}#modal-opcoes-fecho .ms-fecho-card{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}#modal-opcoes-fecho[hidden]{display:none!important}</style>
+
 </head>
 <body class="h-full flex flex-col font-sans select-none antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden bg-gray-950">
 
@@ -322,7 +380,7 @@
 
                 <div class="mt-5 flex items-center justify-between gap-3 border-t border-gray-800/60 pt-4 text-[9px] font-bold uppercase tracking-wider text-gray-600">
                     <span>MuchBar Gestão Web</span>
-                    <span>v1.0.15</span>
+                    <span>v1.0.16</span>
                 </div>
             </div>
         </div>
@@ -334,7 +392,7 @@
                 <img src="data:image/webp;base64,UklGRgQGAABXRUJQVlA4IPgFAAAQJQCdASrAAMAAPpFGnkulo6KhonRpgLASCWVu3V/ba/46mw+hnR16FPEg6QHmA58P1AOlc9ADpT/2xylfpz24f5zlfD4b8n7GezfX23pOB2mDmb/+byufVfsGfq56VXrv/dL2IhcWrVsDZsfw61T1RDVMBlj7jzHT/CfKcdWSLjx0HUus2bigsAAqF5Uc7AZDkvxVB4O0+b35EBBgyRYJAitd7ctNnMEBCTSfEGcUaufyohQHTA06WShMdgnDyZxQaELQuWj7af4jg41HYZuz+CIDS0zr0W/MQuzFkd5FQkIOH/INHLHCOMB5UsWb4G04yN3KJ5eaYXsITOXxiav2Yr5MN9HyIcEnI4xRINR5q4t70YNzMi3RX5jqSLOkSDYBOmj0PUAI/4iNwplQ2ToHgAD++sJPfL/Z0m/vIATtCuN8+daycFcUHST7tDYJh8ys/3tDIj67ZmR9aoNHdyM5HMknrMU8u4QFCEg1H3O/JtksHa+0hgafzE4xQYXdaRDuuIpJDundvaApBlKWX3HN0xPk6m4B6/DOjCIEOq7eX7vWqwpiJOfKx2PkzdEp8h35NJojPU5tBVAUo3TNIBqNqnO5qKnkmXBa4RtTnWyAgw42Tad4QpMZjtaCWyFP0sCgQ3RtyseI0h1PGIP4SVdzy4OCB+T2qAg4Te+5ahPeWkEjxR7iPAZtbiDrxAWOAUvPE2BxOqER6V4FRivqFd1acM92zCTicSF1JV6uzH6sjO1BnJZb95/yzbTn7jcl7i7+wwKJECRhFJMD7ODxhfFs6oVE3NYNMNqNaba1hM+/DskeKFuBsUG5qNTLw+DAtLeBI8nlEhHe9IDKUFZtH2RLSoDp13YL/+ji5WnILadR8hrlzMVBambtz8QRLextfmnRgXGYzfsHAGYn8EcHV/x9SMxYUi+nOd2iD5big+eDRVhXPrn4YqBHbeiDlG7oD62k4fWSd8Ykqurvj74I2wUdpwZ9G3SVSTHtCifikjbz2jywkYH+EVWol1gf0K5lsdiXarzU8mIV5J+FpJ2sk5GZzmoUbkxCD0erp5s5c5wEZwwAJoaHD3ZA/nFZngtkFKeSVX9Yg6ljkKz1KP8dvFFvFFYWlUbU279bquUKpuGs0cF+hMQNaZ9k6FR474iuKijL4vWA1pH0dH0TJiY1r2mU8L+1WPdLlFieFxZ60ZCtIU/t2oZe+zRAYP3K6vcHZFZqxSc+09+GnTOWKyO1MS2aCkecTw08VnmDlr1UqF3RANhqCjieHXHWqV4V4LSlDvMU+HbGOK6NzH3FHxzJJ98W6suXd5uNOarM+j1U9VuDSYX0T6dB4RTVRFdv/tHo57gN5RxzlQ8Vc8rQaDt5qNKBfJfxzvNgT4s9OOqQl+JXoQQ9dz+W82AOey/iD4iVSJWAnQ8p6PZC0iZzwLnmMp5609RP56hbvW3cTgg/gwoTi9XGlX0VCCOhVuPM8J58F4l2lT9qrjPDiblHStry3TqEeE8wj2oXcDes/yvs7vqwBorhVkviozxtOJhXKHvhshn41CPFW6U3OGgAs26BPqnRRNU55Tp973dUlqNy3EZQOC625Hj0AasdXaHVQeixH5f7nWG6DCMyKcAzxpaqrr0S7JJBmKKi+Io8nrndz1SOlxIfQ4MQWw9x/1P3ZpsLETTBv3gcpytC3xYaOTAPtCMh1UxLaSdr/rBjdkAmkoCoj6RyNl70L/PUaHFCTJnNU6g/vU1v+Vt+LVlFwnaEHp0mvAHy8GuE9fJTXtGIjfvrL+Hu8BDKW+8X0zUteihokRfSjTDyqL8AI8tN/QL+IIcBwa5OSHMKcBSktpBhePU2P1UejPdT1MDm9t6SYcJlWFZzdOSxrwd8OZI6G5//GmorVC0I8XXLMaP7Jr8J2DwW/Shim1lwwvfzC/6pR3Z5jnutf/8WEyWdXgWZkx1ITXWT77jzsujN3lz+x76tYut+pwxrRcmjYntW7eA+Ecqx8+7e20BwC5BraxJ+R+HuTWZRCcchsJhnueU4FZcwGwOZqrb+IOTOAAAA" alt="" class="brand-logo brand-logo--header">
                 <div class="leading-tight">
                     <span class="block text-xs font-black tracking-tight text-gray-100">MuchBar Gestão</span>
-                    <span class="block text-[8px] font-bold text-amber-500">Web v1.0.15</span>
+                    <span class="block text-[8px] font-bold text-amber-500">Web v1.0.16</span>
                 </div>
                 <button onclick="abrirModalStock()" class="ml-2 bg-gray-900 border border-gray-800 hover:border-amber-500/50 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 text-amber-400">
                     <span class="material-icons text-xs">inventory_2</span> Ver Stock
@@ -367,6 +425,9 @@
             </button>
             <button id="btn-aba-financeiro-mensal" onclick="mudarAba('financeiro-mensal')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 master-only">
                 <span class="material-icons text-xs">calendar_month</span> Mensal
+            </button>
+            <button id="btn-aba-historico-operacional" onclick="mudarAba('historico-operacional')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 adm-geral">
+                <span class="material-icons text-xs">history</span> Histórico
             </button>
             <button id="btn-aba-produtos" onclick="mudarAba('produtos')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 master-only">
                 <span class="material-icons text-xs">settings</span> Admin
@@ -580,6 +641,25 @@
                 </div>
             </div>
 
+            <section id="aba-historico-operacional" class="hidden max-w-4xl mx-auto w-full space-y-4">
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div><h2 class="text-amber-400 text-sm font-black uppercase tracking-wide">Histórico Operacional</h2><p class="text-gray-400 text-xs mt-1">Stock, contas fechadas e criação/eliminação de utilizadores deste estabelecimento.</p></div>
+                        <button type="button" onclick="carregarHistoricoOperacional()" class="bg-amber-600 hover:bg-amber-500 text-gray-950 font-bold text-xs rounded-lg px-3 py-2">Actualizar</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2"><label for="filtro-auditoria-operacional" class="text-xs text-gray-400">Filtrar:</label>
+                        <select id="filtro-auditoria-operacional" onchange="renderizarHistoricoOperacional()" class="bg-gray-950 border border-gray-700 rounded-lg p-2 text-gray-100 text-xs">
+                            <option value="todos">Todos os acontecimentos</option><option value="venda_reaberta">Conta reaberta</option><option value="venda_apagada">Conta fechada apagada</option>
+                            <option value="stock_entrada">Entrada de stock</option><option value="stock_perda">Perda/quebra de stock</option>
+                            <option value="stock_ajuste">Ajuste manual de stock</option><option value="stock_categoria">Alteração de categoria com ajuste</option>
+                            <option value="stock_inicial">Stock inicial</option>
+                            <option value="usuario_criado">Utilizador criado</option><option value="usuario_eliminado">Utilizador eliminado</option>
+                        </select><span id="auditoria-contagem" class="text-xs text-gray-500"></span>
+                    </div>
+                    <div id="lista-auditoria-operacional" class="space-y-2 text-xs" aria-live="polite"><p class="text-gray-500">Seleccione Actualizar para consultar os eventos.</p></div>
+                    <p class="text-[11px] text-gray-500">São mostrados os 150 acontecimentos mais recentes. O histórico começa a registar estas operações a partir da instalação desta actualização.</p>
+                </div>
+            </section>
             <div id="aba-financeiro-mensal" class="space-y-4 hidden master-only w-full">
                 <section class="bg-gray-900 border border-gray-800 p-4 rounded-2xl space-y-3">
                     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-gray-800 pb-3">
@@ -648,7 +728,7 @@
                 <div class="bg-gray-900 border border-gray-800 p-4 rounded-2xl space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
-                            <h3 class="text-xs font-black text-gray-100 uppercase tracking-wider">Consulta automática</h3>
+                            <h3 class="text-xs font-black text-gray-100 uppercase tracking-wider">Much Bar · Consulta automática</h3>
                             <p class="text-[10px] text-gray-500">Consulte os movimentos por período sem alterar os fechos arquivados.</p>
                         </div>
                         <label class="text-[10px] font-bold text-gray-400 uppercase">
@@ -842,6 +922,19 @@
         </main>
     </div>
 
+    <div id="modal-opcoes-fecho" role="dialog" aria-modal="true" aria-labelledby="ms-fecho-titulo" aria-describedby="ms-fecho-resumo" class="hidden fixed inset-0 z-[90] bg-gray-950/90 backdrop-blur-sm flex items-center justify-center">
+      <div class="ms-fecho-card rounded-2xl border border-amber-700/60 bg-gray-900 p-5 shadow-2xl">
+        <h2 id="ms-fecho-titulo" class="text-base font-black text-amber-300">Como deseja fechar a conta?</h2>
+        <p id="ms-fecho-resumo" class="mt-2 mb-5 text-sm text-gray-300">Confirme a mesa e o valor antes de fechar.</p>
+        <div class="space-y-2">
+          <button id="ms-fechar-apenas" type="button" onclick="confirmarFechoConta(false)" class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-black text-gray-950">Fechar apenas</button>
+          <button id="ms-fechar-imprimir" type="button" onclick="confirmarFechoConta(true)" class="w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-black text-gray-950">Fechar e imprimir recibo</button>
+          <button id="ms-cancelar-fecho" type="button" onclick="cancelarFechoConta()" class="w-full rounded-xl border border-gray-700 bg-gray-950 px-4 py-3 text-sm font-bold text-gray-200">Cancelar — não fechar</button>
+        </div>
+        <p id="ms-fecho-estado" role="status" aria-live="polite" class="mt-3 text-xs text-gray-400">O comprovativo poderá também ser impresso em Movimentos.</p>
+      </div>
+    </div>
+
     <div id="modal-fecho-turno" class="hidden fixed inset-0 bg-gray-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="w-full max-w-sm bg-gray-900 border border-amber-900/70 rounded-2xl shadow-2xl overflow-hidden">
             <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-950">
@@ -982,7 +1075,11 @@
         };
 
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        if (firebase.app().options.projectId !== firebaseConfig.projectId) {
+            throw new Error('O Much Bar está ligado a um projecto Firebase diferente do configurado.');
+        }
         const db = firebase.database();
+        const NOME_ESTABELECIMENTO = 'Much Bar';
         const {
             normalizarId,
             idsIguais,
@@ -991,6 +1088,84 @@
             numeroSeguro,
             argumentoId
         } = window.MuchBarData;
+
+        let eventosAuditoriaOperacional = [];
+        const ROTULOS_AUDITORIA = Object.freeze({
+            venda_apagada:'Conta fechada apagada',stock_entrada:'Entrada de stock',
+            stock_perda:'Perda de stock',stock_ajuste:'Ajuste manual de stock',
+            stock_categoria:'Alteração de categoria',stock_inicial:'Stock inicial',
+            usuario_criado:'Utilizador criado',usuario_eliminado:'Utilizador eliminado',
+            venda_reaberta:'Conta fechada reaberta'
+        });
+        function criarEventoAuditoriaOperacional(tipo, titulo, detalhes = {}) {
+            return {
+                tipo, titulo:String(titulo||'Operação').slice(0,120),
+                detalhes, 
+                actorUsername:String(usuarioAtivo?.username||'Sem identificação').slice(0,60),
+                actorName:String(usuarioAtivo?.nome||usuarioAtivo?.username||'Sem identificação').slice(0,80),
+                actorRole:String(usuarioAtivo?.permissao||'desconhecido'),
+                criadoEm:firebase.database.ServerValue.TIMESTAMP, versao:'1.0.16'
+            };
+        }
+        // Histórico operacional local: o evento e o movimento são uma escrita
+        // atómica na base original. Não se afirma imutabilidade sem regras verificadas.
+        const CAMINHO_AUDITORIA = 'auditoria_operacional';
+        function anexarEventoAuditoria(atualizacoes, tipo, titulo, detalhes = {}) {
+            const chave = db.ref(CAMINHO_AUDITORIA).push().key;
+            if (!chave) throw new Error('Não foi possível criar o registo do histórico.');
+            atualizacoes[`${CAMINHO_AUDITORIA}/${chave}`] = criarEventoAuditoriaOperacional(tipo, titulo, detalhes);
+            return atualizacoes;
+        }
+        function guardarAlteracoesComAuditoria(atualizacoes) {
+            return db.ref().update(atualizacoes);
+        }
+        function escaparTextoAuditoria(valor) {
+            return String(valor??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        function renderizarHistoricoOperacional() {
+            const lista=document.getElementById('lista-auditoria-operacional');
+            if(!lista)return;
+            if(!temPermissaoAdministrativa()){
+                lista.textContent='Consulta não autorizada.';return;
+            }
+            const filtro=document.getElementById('filtro-auditoria-operacional')?.value||'todos';
+            const filtrados=eventosAuditoriaOperacional.filter(e=>filtro==='todos'||e.tipo===filtro);
+            const cont=document.getElementById('auditoria-contagem');
+            if(cont)cont.textContent=`${filtrados.length} evento(s) encontrado(s)`;
+            if(!filtrados.length){lista.innerHTML='<p class="text-gray-500 py-4 text-center">Sem acontecimentos deste tipo na consulta.</p>';return;}
+            lista.innerHTML=filtrados.map(e=>{
+                const dt=Number(e.criadoEm);
+                const data=Number.isFinite(dt)&&dt>0?new Date(dt).toLocaleString('pt-MZ'):'Data indisponível';
+                const d=e.detalhes&&typeof e.detalhes==='object'?e.detalhes:{};
+                const descricao=Object.entries(d).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=>
+                    `${escaparTextoAuditoria(k)}: ${escaparTextoAuditoria(typeof v==='object'?JSON.stringify(v):v)}`).join(' · ');
+                const marca='Registo operacional';
+                return `<article class="bg-gray-950 rounded-xl border border-gray-800 p-3 space-y-1">
+                    <div class="flex flex-wrap justify-between gap-2"><b class="text-amber-400">${escaparTextoAuditoria(ROTULOS_AUDITORIA[e.tipo]||e.tipo)}</b><span class="text-gray-500">${escaparTextoAuditoria(data)}</span></div>
+                    <div class="text-gray-500 text-[10px]">${escaparTextoAuditoria(marca)}</div>
+                    <div class="text-gray-200">${escaparTextoAuditoria(e.titulo)}</div>
+                    <div class="text-gray-400">Utilizador: ${escaparTextoAuditoria(e.actorName)} · ${escaparTextoAuditoria(e.actorRole)}</div>
+                    <div class="text-gray-500 break-words">${descricao}</div>
+                </article>`;
+            }).join('');
+        }
+        async function carregarHistoricoOperacional() {
+            if (!temPermissaoAdministrativa()) return;
+            const lista = document.getElementById('lista-auditoria-operacional');
+            if (lista) lista.textContent = 'A actualizar os acontecimentos…';
+            try {
+                const snapshot = await db.ref(CAMINHO_AUDITORIA).limitToLast(150).once('value');
+                if (!temPermissaoAdministrativa()) return;
+                eventosAuditoriaOperacional = Object.entries(snapshot.val() || {})
+                    .filter(([, evento]) => evento && typeof evento === 'object')
+                    .map(([id, evento]) => ({...evento, id}))
+                    .sort((a, b) => Number(b.criadoEm || 0) - Number(a.criadoEm || 0));
+                renderizarHistoricoOperacional();
+            } catch (erro) {
+                if (lista) lista.textContent = 'Não foi possível consultar o histórico. Verifique a ligação e as permissões.';
+                reportarErroFirebase('consultar histórico operacional', erro);
+            }
+        }
 
         let produtos = [];
         let usuarios = [];
@@ -1260,31 +1435,23 @@
             };
         }
 
+        const CHAVE_SESSAO_ANTIGA = 'mb_sessao';
         function carregarSessaoLocal() {
-            try {
-                const sessao = JSON.parse(sessionStorage.getItem('mb_sessao'));
-                if (!sessao || !sessao.username) return null;
-                return {
-                    username: String(sessao.username).slice(0, 40),
-                    nome: sessao.nome ? String(sessao.nome).slice(0, 80) : undefined,
-                    permissao: normalizarPermissaoUsuario(sessao),
-                    deveAlterarSenha: sessao.deveAlterarSenha === true
-                };
-            } catch {
-                sessionStorage.removeItem('mb_sessao');
-                return null;
-            }
+            try { sessionStorage.removeItem(CHAVE_SESSAO_ANTIGA); } catch (_) {}
+            return null;
         }
 
         function guardarSessaoSegura(usuario) {
-            const sessao = {
+            try { sessionStorage.removeItem(CHAVE_SESSAO_ANTIGA); } catch (_) {}
+            return {
                 username: usuario.username,
                 nome: usuario.nome,
-                permissao: usuario.permissao,
-                deveAlterarSenha: usuario.deveAlterarSenha === true
+                permissao: normalizarPermissaoUsuario(usuario),
+                deveAlterarSenha: usuario.deveAlterarSenha === true,
+                credencialVersao: String(usuario.credencialVersao || ''),
+                // O marcador não é guardado fora da memória desta página.
+                autenticadoEm: Number(usuario.autenticadoEm) || Date.now()
             };
-            sessionStorage.setItem('mb_sessao', JSON.stringify(sessao));
-            return sessao;
         }
 
         function sanitizarDadosRecebidos(valor, chave = '') {
@@ -1584,12 +1751,20 @@
                 if (usuarioAtivo && !acessoConfiguracaoInicialAtivo) {
                     const contaActual = usuarios.find((usuario) => usuario.username === usuarioAtivo.username);
                     if (!contaActual) {
-                        sessionStorage.removeItem('mb_sessao');
+                        usuarioAtivo = null;
+                        try { sessionStorage.removeItem('mb_sessao'); } catch (_) {}
                         alert('Esta conta foi removida pelo Master. A sessão será encerrada.');
                         location.reload();
                         return;
                     }
-                    usuarioAtivo = guardarSessaoSegura(contaActual);
+                    if (usuarioAtivo.permissao !== contaActual.permissao ||
+                        String(usuarioAtivo.credencialVersao || '') !== String(contaActual.credencialVersao || '')) {
+                        usuarioAtivo = null;
+                        alert('As permissões ou credenciais desta conta foram alteradas. Inicie sessão novamente.');
+                        location.reload();
+                        return;
+                    }
+                    usuarioAtivo = guardarSessaoSegura({...contaActual, autenticadoEm: usuarioAtivo.autenticadoEm});
                     aplicarRestricoesPermissao();
                 }
                 if (usuarioAtivo) {
@@ -2383,8 +2558,9 @@
             });
 
             document.querySelectorAll('.master-only').forEach(el => {
-                if (masterAutenticado) el.classList.remove('hidden');
-                else el.classList.add('hidden');
+                // Uma permissão permite abrir a aba; não a torna a aba activa.
+                const abaVisivel = !el.id.startsWith('aba-') || el.id === `aba-${document.body.dataset.activeTab || 'home'}`;
+                el.classList.toggle('hidden', !masterAutenticado || !abaVisivel);
             });
 
             document.querySelectorAll('.admin-fechos-only').forEach(el => {
@@ -2426,7 +2602,8 @@
             const abaActual = document.body.dataset.activeTab;
             const relatorioSemPermissao = abaActual === 'financeiro-mensal' && !temPermissaoMaster();
             const adminSemPermissao = abaActual === 'produtos' && !temPermissaoMaster() && !configuracaoInicial;
-            if (relatorioSemPermissao || adminSemPermissao) mudarAba('home');
+            const historicoSemPermissao = abaActual === 'historico-operacional' && !temPermissaoAdministrativa();
+            if (relatorioSemPermissao || adminSemPermissao || historicoSemPermissao) mudarAba('home');
         }
 
         async function restaurarSistemaApenasMovimentos() {
@@ -2593,34 +2770,65 @@
                 </div>`;
         }
 
-        async function fecharMesaAtual() {
-            if(!mesaSelecionadaId) return;
+        // v0.13.1 — O utilizador decide como fechar; nunca imprimir antes de
+        // confirmar a gravação efectiva da venda no Realtime Database.
+        let fechoContaEmCurso = false;
+        let mesaPendenteFechoId = null;
+
+        function fecharMesaAtual() {
+            if (!usuarioAtivo || acessoConfiguracaoInicialAtivo || fechoContaEmCurso || !mesaSelecionadaId) return;
             const mesa = mesas.find(m => idsIguais(m.id, mesaSelecionadaId));
-            if(!mesa || !mesa.itens || mesa.itens.length === 0) return;
+            if (!mesa || !Array.isArray(mesa.itens) || mesa.itens.length === 0) return;
+            const total = mesa.itens.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+            mesaPendenteFechoId = mesa.id;
+            const resumo = document.getElementById('ms-fecho-resumo');
+            if (resumo) resumo.textContent = `Mesa: ${mesa.nome} · Total: ${total.toFixed(2)} MT. Escolha uma opção.`;
+            const estado = document.getElementById('ms-fecho-estado');
+            if (estado) estado.textContent = 'O recibo poderá também ser impresso posteriormente em Movimentos.';
+            document.getElementById('modal-opcoes-fecho')?.classList.remove('hidden');
+            document.getElementById('ms-fechar-apenas')?.focus();
+        }
 
-            if(!confirm(`Fechar a conta da sala/mesa "${mesa.nome}"?`)) return;
+        function cancelarFechoConta() {
+            if (fechoContaEmCurso) return;
+            mesaPendenteFechoId = null;
+            document.getElementById('modal-opcoes-fecho')?.classList.add('hidden');
+            document.getElementById('btn-fechar-conta')?.focus();
+        }
 
-            const t = (mesa.itens || []).reduce((acc, cur) => acc + (cur.preco * cur.qtd), 0);
-            const c = (mesa.itens || []).reduce((acc, cur) => acc + (cur.custo * cur.qtd), 0);
-            const l = t - c;
-            
+        async function confirmarFechoConta(imprimirDepois) {
+            if (!usuarioAtivo || acessoConfiguracaoInicialAtivo || fechoContaEmCurso || !mesaPendenteFechoId) return;
+            const mesa = mesas.find(m => idsIguais(m.id, mesaPendenteFechoId));
+            if (!mesa || !Array.isArray(mesa.itens) || mesa.itens.length === 0) {
+                cancelarFechoConta();
+                window.MuchBarNative?.showToast('A conta já não está disponível para fecho.', 'error');
+                return;
+            }
+            fechoContaEmCurso = true;
+            const a = document.getElementById('ms-fechar-apenas');
+            const b = document.getElementById('ms-fechar-imprimir');
+            const c = document.getElementById('ms-cancelar-fecho');
+            [a,b,c].forEach(btn => { if (btn) btn.disabled = true; });
+            const estado = document.getElementById('ms-fecho-estado');
+            if (estado) estado.textContent = 'A fechar a conta e guardar a venda…';
+
+            const t = mesa.itens.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+            const custo = mesa.itens.reduce((acc, item) => acc + item.custo * item.qtd, 0);
             const agora = new Date();
-            const horaStr = agora.getHours().toString().padStart(2, '0') + ":" + agora.getMinutes().toString().padStart(2, '0');
-
             const novaVenda = {
                 id: normalizarId(Date.now()),
                 mesa: mesa.nome,
-                abertaPor: mesa.abertaPor || "Desconhecido", 
-                fechadaPor: usuarioAtivo ? (usuarioAtivo.nome || usuarioAtivo.username) : "Desconhecido",
-                hora: horaStr,
-                criadaEm: agora.getTime(),
-                dataISO: agora.toISOString(),
-                total: t,
-                custoTotal: c,
-                lucroTotal: l,
-                produtos: mesa.itens.map(x => ({ id: x.id, nome: x.nome, categoria: x.categoria, qtd: x.qtd, faturadoTotal: x.preco * x.qtd, custoTotal: x.custo * x.qtd }))
+                abertaPor: mesa.abertaPor || 'Desconhecido',
+                fechadaPor: usuarioAtivo ? (usuarioAtivo.nome || usuarioAtivo.username) : 'Desconhecido',
+                hora: String(agora.getHours()).padStart(2,'0') + ':' + String(agora.getMinutes()).padStart(2,'0'),
+                criadaEm: agora.getTime(), dataISO: agora.toISOString(),
+                total: t, custoTotal: custo, lucroTotal: t-custo,
+                produtos: mesa.itens.map(item => ({
+                    id: item.id, nome: item.nome, categoria: item.categoria, qtd: item.qtd,
+                    faturadoTotal: item.preco * item.qtd, custoTotal: item.custo * item.qtd
+                }))
             };
-
+            let guardada = false;
             try {
                 const chaveMesa = chaveFirebaseRegisto(mesa);
                 if (!chaveMesa) throw new Error('Identificador Firebase da sala ausente.');
@@ -2628,13 +2836,47 @@
                     [`vendas_dia/${novaVenda.id}`]: novaVenda,
                     [`mesas/${chaveMesa}`]: null
                 });
-                window.MuchBarNative?.showToast('Conta fechada e venda registada.', 'success');
+                guardada = true;
+                mesaPendenteFechoId = null;
+                document.getElementById('modal-opcoes-fecho')?.classList.add('hidden');
                 fecharVisualizacaoMesa();
+                if (imprimirDepois) {
+                    try {
+                        if (!window.MuchBarRecibos) throw new Error('Módulo de recibos indisponível.');
+                        // Usa a venda acabada de gravar; não espera pelo listener do Firebase.
+                        window.MuchBarRecibos.imprimir(novaVenda, NOME_ESTABELECIMENTO);
+                        window.MuchBarNative?.showToast('Conta fechada. Diálogo de impressão solicitado; confirme na impressora.', 'success');
+                    } catch (erroImpressao) {
+                        console.warn('Venda guardada, mas impressão não disponível:',erroImpressao);
+                        window.MuchBarNative?.showToast('Conta fechada. Impressão indisponível; utilize Imprimir recibo em Movimentos.', 'error');
+                    }
+                } else {
+                    window.MuchBarNative?.showToast('Conta fechada. Pode imprimir o recibo em Movimentos.', 'success');
+                }
             } catch (erro) {
-                reportarErroFirebase('fechar conta', erro);
+                // Se o Firebase recusar, a conta mantém-se aberta; não imprimir.
+                if (!guardada) reportarErroFirebase('fechar conta', erro);
+                if (estado) estado.textContent = 'Não foi possível fechar. Pode tentar novamente ou cancelar.';
+            } finally {
+                fechoContaEmCurso = false;
+                [a,b,c].forEach(btn => { if (btn) btn.disabled = false; });
             }
         }
 
+        // v0.13 — Emissão de comprovativo de uma venda fechada, sem alterar
+        // vendas, quantidades, preços ou o histórico financeiro.
+        function imprimirReciboVenda(idVenda) {
+            if(!usuarioAtivo) return alert('Entre no sistema antes de imprimir.');
+            const venda=vendasCronologicas.find(v=>idsIguais(v.id,idVenda));
+            if(!venda) return alert('Esta venda já não está disponível no turno actual.');
+            try {
+                if(!window.MuchBarRecibos) throw new Error('Módulo de recibos indisponível.');
+                window.MuchBarRecibos.imprimir(venda,NOME_ESTABELECIMENTO);
+            } catch(erro) {
+                console.warn('Impressão recusada:',erro?.message||erro);
+                alert(erro?.message||'Não foi possível imprimir o comprovativo.');
+            }
+        }
         function timestampMovimento(registo) {
             const candidatos = [registo?.criadaEm, registo?.criadoEm, registo?.timestamp, registo?.dataISO, registo?.id];
             for (const candidato of candidatos) {
@@ -3309,13 +3551,11 @@
                     let visualizacaoValorMesa = `<span class="font-mono font-black text-emerald-400">${v.total.toFixed(2)} MT</span>`;
                     const idVenda = argumentoId(v.id);
                     
-                    if(perm === 'master') {
-                        botoesAcao = `
-                            <div class="flex gap-1.5 justify-end mt-2 pt-2 border-t border-gray-900">
-                                <button onclick='event.stopPropagation(); reabrirMesaFechada(${idVenda})' class="px-2 py-0.5 bg-gray-900 border border-gray-855 hover:border-amber-500 rounded text-[10px] text-amber-500 font-bold">✏️ Reabrir</button>
-                                <button onclick='event.stopPropagation(); apagarMesaFechadaDefinitivo(${idVenda})' class="px-2 py-0.5 bg-red-950 border border-red-900 rounded text-[10px] text-red-400 font-bold">🗑️ Apagar</button>
-                            </div>`;
-                    }
+                    botoesAcao = `<div class="flex flex-wrap gap-1.5 justify-end mt-2 pt-2 border-t border-gray-900">
+                        <button type="button" onclick='event.stopPropagation(); imprimirReciboVenda(${idVenda})' class="px-2 py-1 bg-amber-950 border border-amber-700 rounded text-[10px] text-amber-300 font-bold">🧾 Imprimir recibo</button>
+                        ${perm === 'master' ? `<button type="button" onclick='event.stopPropagation(); reabrirMesaFechada(${idVenda})' class="px-2 py-1 bg-gray-900 border border-gray-855 rounded text-[10px] text-amber-500 font-bold">✏️ Reabrir</button>
+                        <button type="button" onclick='event.stopPropagation(); apagarMesaFechadaDefinitivo(${idVenda})' class="px-2 py-1 bg-red-950 border border-red-900 rounded text-[10px] text-red-400 font-bold">🗑️ Apagar</button>` : ''}
+                    </div>`;
 
                     let listaProdutosVendidos = "";
                     (v.produtos || []).forEach(p => {
@@ -3394,8 +3634,8 @@
                     nome: p.nome,
                     categoria: p.categoria,
                     qtd: p.qtd,
-                    preco: p.faturadoTotal / p.qtd,
-                    custo: prodGeral ? prodGeral.custo : p.custoTotal / p.qtd
+                    preco: p.qtd > 0 ? p.faturadoTotal / p.qtd : 0,
+                    custo: p.qtd > 0 ? p.custoTotal / p.qtd : 0
                 };
             });
 
@@ -3404,14 +3644,18 @@
                 id: novaMesaId, 
                 nome: venda.mesa + " (Reaberta)", 
                 itens: itensReabertos,
-                abertaPor: usuarioAtivo ? usuarioAtivo.nome : "Desconhecido" 
+                abertaPor: usuarioAtivo ? (usuarioAtivo.nome || usuarioAtivo.username) : "Desconhecido" 
             };
 
             try {
-                await db.ref().update({
+                const alteracoes = {
                     [`mesas/${novaMesaId}`]: mesaReaberta,
                     [`vendas_dia/${chaveFirebaseRegisto(venda)}`]: null
+                };
+                anexarEventoAuditoria(alteracoes, 'venda_reaberta', `Conta ${venda.mesa} reaberta`, {
+                    vendaId: venda.id, mesaId: novaMesaId, valorMT: numeroSeguro(venda.total, 0)
                 });
+                await guardarAlteracoesComAuditoria(alteracoes);
             } catch (erro) {
                 reportarErroFirebase('reabrir sala', erro);
             }
@@ -3419,7 +3663,7 @@
 
         async function apagarMesaFechadaDefinitivo(idVenda) {
             if (!temPermissaoMaster()) return alert("Acesso negado. Apenas o Master tem permissão para apagar vendas.");
-            if (!confirm("Eliminar esta venda permanentemente? O stock correspondente das bebidas retornará ao inventário.")) return;
+            if (!confirm("ATENÇÃO: apagar permanentemente esta conta fechada? A venda deixará de contar na facturação e os artigos de bebida regressarão ao stock. A mesa NÃO será reaberta. Esta acção não pode ser desfeita.")) return;
             const venda = vendasCronologicas.find(v => idsIguais(v.id, idVenda));
             if (!venda) return;
 
@@ -3428,7 +3672,6 @@
             venda.produtos.forEach(p => {
                 const prodGeral = produtos.find(x => idsIguais(x.id, p.id));
                 if (prodGeral && !prodGeral.categoria.toLowerCase().includes('comida')) {
-                    prodGeral.stock += p.qtd;
                     const chaveProduto = chaveFirebaseRegisto(prodGeral);
                     if (chaveProduto) devolucoes.set(chaveProduto, (devolucoes.get(chaveProduto) || 0) + p.qtd);
                 }
@@ -3436,9 +3679,16 @@
             devolucoes.forEach((quantidade, chaveProduto) => {
                 atualizacoes[`produtos/${chaveProduto}/stock`] = incrementoFirebase(quantidade);
             });
-            atualizacoes[`vendas_dia/${chaveFirebaseRegisto(venda)}`] = null;
+            const chaveVenda=chaveFirebaseRegisto(venda);
+            if(!chaveVenda)return alert('Identificador da venda indisponível.');
+            atualizacoes[`vendas_dia/${chaveVenda}`] = null;
+            anexarEventoAuditoria(atualizacoes,'venda_apagada',`Conta fechada ${venda.mesa||chaveVenda} eliminada`,{
+                vendaId:chaveVenda,mesa:String(venda.mesa||'').slice(0,80),
+                valorMT:numeroSeguro(venda.total,0),itens:(venda.produtos||[]).length,
+                reposicoesStock:Array.from(devolucoes.entries()).map(([produtoId,qtd])=>({produtoId,qtd}))
+            });
             try {
-                await db.ref().update(atualizacoes);
+                await guardarAlteracoesComAuditoria(atualizacoes);
             } catch (erro) {
                 reportarErroFirebase('apagar venda', erro);
             }
@@ -4172,22 +4422,46 @@
             return eixoy + 3;
         }
 
+        function nomeEstabelecimentoRelatorio() {
+            return String(NOME_ESTABELECIMENTO || '').trim().replace(/\s+/g, ' ').slice(0, 160) || 'Estabelecimento';
+        }
+
+        function nomeFicheiroRelatorio(tipo) {
+            const identificacao = nomeEstabelecimentoRelatorio()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 72)
+                || 'Estabelecimento';
+            return `${identificacao}_Relatorio_${tipo}_${Date.now()}.pdf`;
+        }
+
+        // O cabeçalho adapta-se a nomes extensos sem sobrepor o período
+        // ou as quantias financeiras, incluindo nos relatórios arquivados.
+        function cabecalhoPDFEstabelecimento(doc, titulo, setor) {
+            const nome = nomeEstabelecimentoRelatorio().toLocaleUpperCase('pt-MZ');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(18);
+            const linhasNome = doc.splitTextToSize(nome, 180);
+            doc.text(linhasNome, 14, 18);
+            let y = 18 + ((linhasNome.length - 1) * 8) + 8;
+            doc.setFontSize(11);
+            doc.text(`SETOR DE ${setor.toLocaleUpperCase('pt-MZ')}`, 14, y);
+            y += 7;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            const linhasTitulo = doc.splitTextToSize(String(titulo), 180);
+            doc.text(linhasTitulo, 14, y);
+            y += ((linhasTitulo.length - 1) * 6) + 5;
+            doc.setLineWidth(0.5);
+            doc.line(14, y, 196, y);
+            return y + 10;
+        }
+
         function exportarRelatorioPDFComida(titulo, faturado, comida, despesasDetalhadas = [], despesasTotal = 0, despesasDetalhadasCompletas = true) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
 
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(22);
-            doc.text("MUCH BAR - SETOR DE COMIDA", 14, 20);
-            
-            doc.setFontSize(13);
-            doc.setFont("helvetica", "normal");
-            doc.text(titulo, 14, 28);
-            
-            doc.setLineWidth(0.5);
-            doc.line(14, 32, 196, 32);
-
-            doc.setFont("helvetica", "normal");
+            const yFaturacao = cabecalhoPDFEstabelecimento(doc, titulo, 'COMIDA');
+            doc.setFont('helvetica', 'normal');
             doc.setFontSize(11);
             const faturacaoDisponivel = faturado !== null
                 && faturado !== undefined
@@ -4198,10 +4472,10 @@
                     ? `Faturação de comidas: ${Math.max(0, Number(faturado)).toFixed(2)} MT`
                     : 'Faturação de comidas: indisponível para este registo antigo',
                 14,
-                42
+                yFaturacao
             );
 
-            let eixoy = 52;
+            let eixoy = yFaturacao + 10;
 
             doc.setFont("helvetica", "bold");
             doc.setFontSize(12);
@@ -4223,7 +4497,7 @@
             eixoy += 5;
             desenharDespesasPDF(doc, despesasDetalhadas, despesasTotal, despesasDetalhadasCompletas, eixoy);
 
-            const nomeFicheiro = `MuchBar_Relatorio_Comida_${Date.now()}.pdf`;
+            const nomeFicheiro = nomeFicheiroRelatorio('Comida');
             if(window.MuchBarNative?.savePdf) window.MuchBarNative.savePdf(doc, nomeFicheiro);
             else doc.save(nomeFicheiro);
         }
@@ -4271,17 +4545,7 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
 
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(22);
-            doc.text("MUCH BAR - SETOR DE BEBIDAS", 14, 20);
-            
-            doc.setFontSize(13);
-            doc.setFont("helvetica", "normal");
-            doc.text(titulo, 14, 28);
-            
-            doc.setLineWidth(0.5);
-            doc.line(14, 32, 196, 32);
-
+            const yFaturacao = cabecalhoPDFEstabelecimento(doc, titulo, 'BEBIDAS');
             doc.setFontSize(11);
             const faturacaoDisponivel = faturado !== null
                 && faturado !== undefined
@@ -4294,24 +4558,24 @@
                     ? `Faturação Total (Bebidas/Outros): ${Number(faturado).toFixed(2)} MT`
                     : 'Faturação exclusiva de bebidas: indisponível para este registo antigo',
                 14,
-                42
+                yFaturacao
             );
-            doc.text(`Gastos / Sangrias Gerais: ${despesas.toFixed(2)} MT`, 14, 49);
+            doc.text(`Gastos / Sangrias Gerais: ${despesas.toFixed(2)} MT`, 14, yFaturacao + 7);
             
             if(temPermissaoMaster()) {
-                doc.text(`Custo Estimado de Stock: ${custo.toFixed(2)} MT`, 14, 56);
-                doc.text(`Custo de Perdas / Quebras: ${numeroSeguro(perdas, 0).toFixed(2)} MT`, 14, 63);
+                doc.text(`Custo Estimado de Stock: ${custo.toFixed(2)} MT`, 14, yFaturacao + 14);
+                doc.text(`Custo de Perdas / Quebras: ${numeroSeguro(perdas, 0).toFixed(2)} MT`, 14, yFaturacao + 21);
                 doc.setFont("helvetica", "bold");
                 doc.text(
                     resultadoDisponivel
                         ? `RESULTADO DE BEBIDAS: ${Number(lucro).toFixed(2)} MT`
                         : 'RESULTADO DE BEBIDAS: indisponível para este registo antigo',
                     14,
-                    70
+                    yFaturacao + 28
                 );
             }
 
-            let eixoy = temPermissaoMaster() ? 82 : 62;
+            let eixoy = yFaturacao + (temPermissaoMaster() ? 40 : 20);
             eixoy = desenharDespesasPDF(
                 doc,
                 despesasDetalhadas,
@@ -4358,7 +4622,7 @@
                 });
             }
 
-            const nomeFicheiro = `MuchBar_Relatorio_Bebidas_${Date.now()}.pdf`;
+            const nomeFicheiro = nomeFicheiroRelatorio('Bebidas');
             if(window.MuchBarNative?.savePdf) window.MuchBarNative.savePdf(doc, nomeFicheiro);
             else doc.save(nomeFicheiro);
         }
@@ -4384,6 +4648,7 @@
         }
 
         async function executarRestock() {
+            if (!usuarioAtivo || acessoConfiguracaoInicialAtivo) return alert('Entre no sistema para registar stock.');
             const id = normalizarId(document.getElementById('restock-prod-id').value);
             const qty = parseInt(document.getElementById('restock-quantidade').value);
 
@@ -4406,10 +4671,15 @@
                 };
 
                 try {
-                    await db.ref().update({
+                    const alteracoes={
                         [`produtos/${chaveProduto}/stock`]: incrementoFirebase(qty),
                         [`entradas_turno/${novaEntrada.id}`]: novaEntrada
+                    };
+                    anexarEventoAuditoria(alteracoes,'stock_entrada',`Entrada de ${qty} un: ${p.nome}`,{
+                        produtoId:chaveProduto,produto:p.nome,quantidade:qty,stockAnterior:p.stock,
+                        stockEstimadoDepois:p.stock+qty,entradaId:novaEntrada.id
                     });
+                    await guardarAlteracoesComAuditoria(alteracoes);
                     p.stock += qty;
                     if (!entradasTurno.some((item) => idsIguais(item.id, novaEntrada.id))) {
                         entradasTurno.push(associarChaveFirebase({ ...novaEntrada }, novaEntrada.id));
@@ -4451,10 +4721,15 @@
             if (!chaveProduto) return alert('Não foi possível identificar este artigo na base de dados.');
 
             try {
-                await db.ref().update({
+                const alteracoes={
                     [`produtos/${chaveProduto}/stock`]: incrementoFirebase(-qtd),
                     [`perdas_stock/${perda.id}`]: perda
+                };
+                anexarEventoAuditoria(alteracoes,'stock_perda',`Perda de ${qtd} un: ${produto.nome}`,{
+                    produtoId:chaveProduto,produto:produto.nome,quantidade:qtd,motivo,
+                    stockAnterior:produto.stock,stockEstimadoDepois:produto.stock-qtd,perdaId:perda.id
                 });
+                await guardarAlteracoesComAuditoria(alteracoes);
                 produto.stock -= qtd;
                 if (!perdasStock.some((item) => idsIguais(item.id, perda.id))) {
                     perdasStock.push(associarChaveFirebase({ ...perda }, perda.id));
@@ -4566,7 +4841,14 @@
                 atualizacoes[`produtos/${chaveProduto}/custo`] = 0;
             }
             try {
-                await db.ref().update(atualizacoes);
+                if(novaCat.toLowerCase().includes('comida') && Number(original.stock)>0){
+                    anexarEventoAuditoria(atualizacoes,'stock_categoria',`Stock zerado por alteração de categoria: ${original.nome}`,{
+                        produtoId:chaveProduto,produto:original.nome,
+                        categoriaAnterior:original.categoria,categoriaDepois:novaCat,
+                        stockAnterior:Number(original.stock),stockDepois:0
+                    });
+                }
+                await guardarAlteracoesComAuditoria(atualizacoes);
                 produtos[indice] = associarChaveFirebase(p, chaveProduto);
             } catch (erro) {
                 reportarErroFirebase('alterar categoria do artigo', erro);
@@ -4603,7 +4885,17 @@
             const valorNumerico = campo === 'stock' ? parseInt(valor)||0 : parseFloat(valor)||0;
             const valorSeguro = Math.max(0, valorNumerico);
             try {
-                await db.ref(`produtos/${chaveProduto}/${campo}`).set(valorSeguro);
+                if(campo==='stock'&&Number(original.stock)!==valorSeguro){
+                    const alteracoes={ [`produtos/${chaveProduto}/stock`]:valorSeguro };
+                    anexarEventoAuditoria(alteracoes,'stock_ajuste',`Ajuste manual: ${original.nome}`,{
+                        produtoId:chaveProduto,produto:original.nome,
+                        stockAnterior:Number(original.stock)||0,stockDepois:valorSeguro,
+                        diferenca:valorSeguro-(Number(original.stock)||0)
+                    });
+                    await guardarAlteracoesComAuditoria(alteracoes);
+                }else{
+                    await db.ref(`produtos/${chaveProduto}/${campo}`).set(valorSeguro);
+                }
                 produtos[indice] = associarChaveFirebase({ ...original, [campo]: valorSeguro }, chaveProduto);
             } catch (erro) {
                 reportarErroFirebase('actualizar artigo', erro);
@@ -4645,7 +4937,11 @@
             const novaChave = normalizarId(Date.now());
             const novoProduto = { id: novaChave, nome: n, categoria: cat, subcategoria: sub, custo: c, preco: p, stock: s };
             try {
-                await db.ref(`produtos/${novaChave}`).set(novoProduto);
+                const alteracoes={ [`produtos/${novaChave}`]:novoProduto };
+                if(s>0&&!isComida)anexarEventoAuditoria(alteracoes,'stock_inicial',`Stock inicial: ${n}`,{
+                    produtoId:novaChave,produto:n,stockAnterior:0,stockDepois:s
+                });
+                await guardarAlteracoesComAuditoria(alteracoes);
                 produtos.push(associarChaveFirebase({ ...novoProduto }, novaChave));
                 document.getElementById('novo-prod-nome').value = "";
                 document.getElementById('novo-prod-custo').value = "";
@@ -4722,7 +5018,13 @@
             const novaChave = normalizarId(Date.now());
             const utilizadorNovo = { id: novaChave, username: u, permissao: perm, deveAlterarSenha: true, ...credencial };
             try {
-                await db.ref(`usuarios/${novaChave}`).set(utilizadorNovo);
+                // Manter credenciais exclusivamente no ramo de utilizadores. O histórico
+                // inclui apenas nome, perfil e identificador, nunca senhas ou hashes.
+                const alteracoes={ [`usuarios/${novaChave}`]:utilizadorNovo };
+                anexarEventoAuditoria(alteracoes,'usuario_criado',`Conta criada: ${u}`,{
+                    utilizador:u,perfil:perm,contaId:novaChave
+                });
+                await guardarAlteracoesComAuditoria(alteracoes);
                 const utilizadorLocal = usuarios.find((item) => item.username === utilizadorNovo.username)
                     || associarChaveFirebase({ ...utilizadorNovo }, novaChave);
                 if (!usuarios.some((item) => item.username === utilizadorNovo.username)) usuarios.push(utilizadorLocal);
@@ -4762,7 +5064,14 @@
             const chaveConta = chaveFirebaseRegisto(conta);
             if (!conta || !chaveConta) return alert('Utilizador não encontrado.');
             try {
-                await db.ref(`usuarios/${chaveConta}`).remove();
+                // A eliminação e o registo do acontecimento são uma só operação RTDB.
+                const alteracoes={ [`usuarios/${chaveConta}`]:null };
+                anexarEventoAuditoria(alteracoes,'usuario_eliminado',`Conta eliminada: ${conta.username}`,{
+                    utilizador:String(conta.username||'').slice(0,60),
+                    perfil:normalizarPermissaoUsuario(conta),
+                    contaId:chaveConta
+                });
+                await guardarAlteracoesComAuditoria(alteracoes);
                 usuarios = usuarios.filter(x => x.username !== username);
                 alert("Utilizador removido com sucesso!");
             } catch (erro) {
@@ -4938,12 +5247,13 @@
         }
 
         function fazerLogout() {
-            sessionStorage.removeItem('mb_sessao');
+            try { sessionStorage.removeItem('mb_sessao'); } catch (_) {}
             usuarioAtivo = null;
             location.reload();
         }
 
         function mudarAba(idAba) {
+            if (idAba === 'historico-operacional' && !temPermissaoAdministrativa()) idAba = 'home';
             if (idAba === 'financeiro-mensal' && !temPermissaoMaster()) {
                 idAba = 'home';
             }
@@ -4951,7 +5261,7 @@
                 idAba = 'home';
             }
             document.body.dataset.activeTab = idAba;
-            const abas = ['home', 'vendas-diarias', 'restock', 'financeiro-mensal', 'produtos'];
+            const abas = ['home', 'vendas-diarias', 'restock', 'financeiro-mensal', 'historico-operacional', 'produtos'];
             abas.forEach(a => {
                 const el = document.getElementById(`aba-${a}`);
                 const btn = document.getElementById(`btn-aba-${a}`);
@@ -4965,6 +5275,7 @@
             const alvoEl = document.getElementById(`aba-${idAba}`);
             const alvoBtn = document.getElementById(`btn-aba-${idAba}`);
             if(alvoEl) alvoEl.classList.remove('hidden');
+            if (idAba === 'historico-operacional') void carregarHistoricoOperacional();
             if(alvoBtn) {
                 alvoBtn.classList.remove('text-gray-400');
                 alvoBtn.classList.add('bg-amber-500', 'text-gray-950', 'shadow-md');
@@ -4981,12 +5292,87 @@
                 if (evento.key === 'Enter') tentarLoginAdminMaster();
             });
             try {
-                await migrarDadosLegadosSeNecessario();
+                // Actualização da v1.0.16: usar os ramos actuais sem repor dados legados automaticamente.
             } catch (erro) {
                 reportarErroFirebase('recuperar dados anteriores', erro);
             }
             carregarEEscutarFirebase();
         });
+    </script>
+    <script id="muchbar-recibos">
+/* Much Bar v1.0.16 — comprovativos simples de venda.
+   A impressão usa o diálogo do navegador; não emite factura fiscal. */
+(() => {
+  'use strict';
+  function texto(x, limite=100) { return String(x ?? '').trim().slice(0, limite); }
+  function dinheiro(x) { const n=Number(x); return (Number.isFinite(n)?n:0).toFixed(2)+' MT'; }
+  function dadosRecibo(venda, estabelecimento) {
+    if (!venda || typeof venda !== 'object') throw new Error('Venda indisponível para impressão.');
+    const total=Number(venda.total);
+    if (!Number.isFinite(total) || total < 0) throw new Error('Total da venda inválido.');
+    const dataRaw=venda.criadaEm || venda.dataISO || venda.id;
+    const data=new Date(typeof dataRaw === 'string' && /^\d{10,13}$/.test(dataRaw) ? Number(dataRaw) : dataRaw);
+    return {
+      estabelecimento:texto(estabelecimento||'Estabelecimento',85),
+      vendaId:texto(venda.id,90), mesa:texto(venda.mesa||'Venda',65),
+      data:Number.isFinite(data.getTime())?data.toLocaleString('pt-MZ'):'Data indisponível',
+      fechadoPor:texto(venda.fechadaPor||'—',70), total,
+      itens:(Array.isArray(venda.produtos)?venda.produtos:[]).map(item=>({
+        nome:texto(item.nome||'Artigo',90),
+        qtd:Math.max(0,Number(item.qtd)||0),
+        total:Math.max(0,Number(item.faturadoTotal)||0)
+      }))
+    };
+  }
+  function criarElemento(tag,classe,textoValor) {
+    const el=document.createElement(tag);
+    if(classe) el.className=classe;
+    if(textoValor!==undefined) el.textContent=String(textoValor);
+    return el;
+  }
+  function prepararRecibo(venda, estabelecimento) {
+    const dados=dadosRecibo(venda,estabelecimento);
+    const anterior=document.getElementById('ms-recibo-impressao');
+    anterior?.remove();
+    const folha=criarElemento('section','ms-recibo-impressao');folha.id='ms-recibo-impressao';
+    folha.setAttribute('aria-label','Comprovativo de venda para impressão');
+    folha.append(criarElemento('h1','ms-r-nome',dados.estabelecimento));
+    folha.append(criarElemento('p','ms-r-centro','COMPROVATIVO DE VENDA'));
+    folha.append(criarElemento('p','',`Referência: ${dados.vendaId}`));
+    folha.append(criarElemento('p','',`Mesa: ${dados.mesa}`));
+    folha.append(criarElemento('p','',`Data: ${dados.data}`));
+    folha.append(criarElemento('p','',`Fechada por: ${dados.fechadoPor}`));
+    folha.append(criarElemento('hr'));
+    const tab=criarElemento('table');
+    const cab=criarElemento('thead');const thLinha=criarElemento('tr');
+    ['Artigo','Qtd.','Total'].forEach(x=>thLinha.append(criarElemento('th','',x)));
+    cab.append(thLinha);tab.append(cab);
+    const corpo=criarElemento('tbody');
+    dados.itens.forEach(i=>{
+      const tr=criarElemento('tr');
+      tr.append(criarElemento('td','',i.nome));tr.append(criarElemento('td','ms-r-dir',i.qtd));tr.append(criarElemento('td','ms-r-dir',dinheiro(i.total)));
+      corpo.append(tr);
+    });
+    tab.append(corpo);folha.append(tab);
+    folha.append(criarElemento('hr'));
+    folha.append(criarElemento('p','ms-r-total',`TOTAL: ${dinheiro(dados.total)}`));
+    folha.append(criarElemento('p','ms-r-centro ms-r-fim','Obrigado pela preferência.'));
+    folha.append(criarElemento('p','ms-r-centro ms-r-legal','Documento informativo. Não constitui factura fiscal.'));
+    document.body.append(folha);
+    return dados;
+  }
+  function imprimir(venda,estabelecimento) {
+    const dados=prepararRecibo(venda,estabelecimento);
+    if (typeof window.print !== 'function') throw new Error('Este navegador não suporta impressão.');
+    document.body.classList.add('mb-print-recibo');
+    try { window.print(); }
+    catch (erro) { document.body.classList.remove('mb-print-recibo'); throw erro; }
+    return dados;
+  }
+  window.addEventListener('afterprint', () => document.body.classList.remove('mb-print-recibo'));
+  window.MuchBarRecibos=Object.freeze({prepararRecibo,imprimir,dadosRecibo});
+})();
+
     </script>
     <script id="muchbar-recursos-web">
 let toastTimer;
