@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MuchBar Gestão Web v1.0.18-->
+<!-- MuchBar Gestão Web v1.0.20-->
 <html lang="pt-PT" class="h-full bg-gray-950 text-gray-100">
 <head>
     <meta charset="UTF-8">
@@ -312,8 +312,32 @@
 }
 </style>
 <style>#sistema-conteudo [id^="aba-"].hidden{display:none!important}button:disabled{opacity:.55;cursor:wait}#modal-opcoes-fecho .ms-fecho-card{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}#modal-opcoes-fecho[hidden]{display:none!important}</style>
+<style>
+.ms-pagamento-bloco{display:grid;gap:10px;margin:0 0 14px}
+.ms-pagamento-bloco label{font-size:11px;font-weight:800;color:#d1d5db}
+.ms-pagamento-bloco select,.ms-pagamento-bloco input{width:100%;margin-top:5px;border:1px solid #374151;border-radius:10px;background:#030712;color:#f3f4f6;padding:10px 12px;font-size:13px}
+.ms-dividir-painel{display:grid;gap:8px;border:1px solid #374151;border-radius:12px;background:#030712;padding:10px}
+.ms-dividir-cabecalho,.ms-dividir-linha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,.7fr) auto;gap:6px;align-items:center}
+.ms-dividir-cabecalho{font-size:10px;color:#9ca3af;text-transform:uppercase}
+.ms-dividir-linha button{min-height:38px;width:38px;padding:0;border:1px solid #7f1d1d;border-radius:8px;background:#450a0a;color:#fca5a5}
+.ms-dividir-resumo{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #1f2937;padding-top:8px;font-size:11px}
+.ms-dividir-resumo strong{font-family:monospace}.ms-dividir-erro{color:#fca5a5;font-size:11px}
+</style>
 
-</head>
+<style>
+.turno-v19{background:#111827;border:1px solid #374151;border-radius:16px;padding:16px;color:#f3f4f6;display:grid;gap:14px}
+.turno-v19.hidden{display:none}.turno-v19-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.turno-v19-heading h2{font-size:15px;font-weight:800}.turno-v19-heading p{font-size:11px;color:#9ca3af;margin-top:4px}
+.turno-v19-pill{font-size:11px;white-space:nowrap;border:1px solid #6b7280;border-radius:20px;padding:5px 10px;color:#d1d5db}
+.turno-v19-pill[data-status="aberto"]{background:#064e3b;color:#a7f3d0;border-color:#047857}
+.turno-v19-pill[data-status="fechado"]{background:#451a03;color:#fde68a;border-color:#92400e}
+.turno-v19-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.turno-v19-meta>div{background:#030712;border:1px solid #374151;border-radius:10px;padding:10px;min-width:0}
+.turno-v19-meta small{display:block;font-size:10px;color:#9ca3af;margin-bottom:4px}.turno-v19-meta strong{font-size:12px;display:block;overflow-wrap:anywhere;font-weight:700}
+.turno-v19-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.turno-v19-actions button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:10px;font-size:12px;font-weight:800}
+.turno-v19-actions .material-icons{font-size:17px}.turno-v19-open{background:#047857;color:white}.turno-v19-close{background:#d97706;color:#030712}.turno-v19-actions button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:430px){.turno-v19-meta{grid-template-columns:1fr 1fr}.turno-v19-meta>div:last-child{grid-column:1/-1}}
+</style></head>
 <body class="h-full flex flex-col font-sans select-none antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden bg-gray-950">
 
     <div id="network-status" class="bg-red-950/95 border-b border-red-800 px-4 py-2 text-center text-[11px] font-bold text-red-100 shadow-xl" role="status" aria-live="polite" aria-hidden="true">
@@ -380,7 +404,7 @@
 
                 <div class="mt-5 flex items-center justify-between gap-3 border-t border-gray-800/60 pt-4 text-[9px] font-bold uppercase tracking-wider text-gray-600">
                     <span>MuchBar Gestão Web</span>
-                    <span>v1.0.18</span>
+                    <span>v1.0.20</span>
                 </div>
             </div>
         </div>
@@ -392,7 +416,7 @@
                 <img src="data:image/webp;base64,UklGRgQGAABXRUJQVlA4IPgFAAAQJQCdASrAAMAAPpFGnkulo6KhonRpgLASCWVu3V/ba/46mw+hnR16FPEg6QHmA58P1AOlc9ADpT/2xylfpz24f5zlfD4b8n7GezfX23pOB2mDmb/+byufVfsGfq56VXrv/dL2IhcWrVsDZsfw61T1RDVMBlj7jzHT/CfKcdWSLjx0HUus2bigsAAqF5Uc7AZDkvxVB4O0+b35EBBgyRYJAitd7ctNnMEBCTSfEGcUaufyohQHTA06WShMdgnDyZxQaELQuWj7af4jg41HYZuz+CIDS0zr0W/MQuzFkd5FQkIOH/INHLHCOMB5UsWb4G04yN3KJ5eaYXsITOXxiav2Yr5MN9HyIcEnI4xRINR5q4t70YNzMi3RX5jqSLOkSDYBOmj0PUAI/4iNwplQ2ToHgAD++sJPfL/Z0m/vIATtCuN8+daycFcUHST7tDYJh8ys/3tDIj67ZmR9aoNHdyM5HMknrMU8u4QFCEg1H3O/JtksHa+0hgafzE4xQYXdaRDuuIpJDundvaApBlKWX3HN0xPk6m4B6/DOjCIEOq7eX7vWqwpiJOfKx2PkzdEp8h35NJojPU5tBVAUo3TNIBqNqnO5qKnkmXBa4RtTnWyAgw42Tad4QpMZjtaCWyFP0sCgQ3RtyseI0h1PGIP4SVdzy4OCB+T2qAg4Te+5ahPeWkEjxR7iPAZtbiDrxAWOAUvPE2BxOqER6V4FRivqFd1acM92zCTicSF1JV6uzH6sjO1BnJZb95/yzbTn7jcl7i7+wwKJECRhFJMD7ODxhfFs6oVE3NYNMNqNaba1hM+/DskeKFuBsUG5qNTLw+DAtLeBI8nlEhHe9IDKUFZtH2RLSoDp13YL/+ji5WnILadR8hrlzMVBambtz8QRLextfmnRgXGYzfsHAGYn8EcHV/x9SMxYUi+nOd2iD5big+eDRVhXPrn4YqBHbeiDlG7oD62k4fWSd8Ykqurvj74I2wUdpwZ9G3SVSTHtCifikjbz2jywkYH+EVWol1gf0K5lsdiXarzU8mIV5J+FpJ2sk5GZzmoUbkxCD0erp5s5c5wEZwwAJoaHD3ZA/nFZngtkFKeSVX9Yg6ljkKz1KP8dvFFvFFYWlUbU279bquUKpuGs0cF+hMQNaZ9k6FR474iuKijL4vWA1pH0dH0TJiY1r2mU8L+1WPdLlFieFxZ60ZCtIU/t2oZe+zRAYP3K6vcHZFZqxSc+09+GnTOWKyO1MS2aCkecTw08VnmDlr1UqF3RANhqCjieHXHWqV4V4LSlDvMU+HbGOK6NzH3FHxzJJ98W6suXd5uNOarM+j1U9VuDSYX0T6dB4RTVRFdv/tHo57gN5RxzlQ8Vc8rQaDt5qNKBfJfxzvNgT4s9OOqQl+JXoQQ9dz+W82AOey/iD4iVSJWAnQ8p6PZC0iZzwLnmMp5609RP56hbvW3cTgg/gwoTi9XGlX0VCCOhVuPM8J58F4l2lT9qrjPDiblHStry3TqEeE8wj2oXcDes/yvs7vqwBorhVkviozxtOJhXKHvhshn41CPFW6U3OGgAs26BPqnRRNU55Tp973dUlqNy3EZQOC625Hj0AasdXaHVQeixH5f7nWG6DCMyKcAzxpaqrr0S7JJBmKKi+Io8nrndz1SOlxIfQ4MQWw9x/1P3ZpsLETTBv3gcpytC3xYaOTAPtCMh1UxLaSdr/rBjdkAmkoCoj6RyNl70L/PUaHFCTJnNU6g/vU1v+Vt+LVlFwnaEHp0mvAHy8GuE9fJTXtGIjfvrL+Hu8BDKW+8X0zUteihokRfSjTDyqL8AI8tN/QL+IIcBwa5OSHMKcBSktpBhePU2P1UejPdT1MDm9t6SYcJlWFZzdOSxrwd8OZI6G5//GmorVC0I8XXLMaP7Jr8J2DwW/Shim1lwwvfzC/6pR3Z5jnutf/8WEyWdXgWZkx1ITXWT77jzsujN3lz+x76tYut+pwxrRcmjYntW7eA+Ecqx8+7e20BwC5BraxJ+R+HuTWZRCcchsJhnueU4FZcwGwOZqrb+IOTOAAAA" alt="" class="brand-logo brand-logo--header">
                 <div class="leading-tight">
                     <span class="block text-xs font-black tracking-tight text-gray-100">MuchBar Gestão</span>
-                    <span class="block text-[8px] font-bold text-amber-500">Web v1.0.18</span>
+                    <span class="block text-[8px] font-bold text-amber-500">Web v1.0.20</span>
                 </div>
                 <button onclick="abrirModalStock()" class="ml-2 bg-gray-900 border border-gray-800 hover:border-amber-500/50 text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1 text-amber-400">
                     <span class="material-icons text-xs">inventory_2</span> Ver Stock
@@ -423,7 +447,7 @@
             <button id="btn-aba-restock" onclick="mudarAba('restock')" class="snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400">
                 <span class="material-icons text-xs">inventory</span> Stock
             </button>
-            <button id="btn-aba-financeiro-mensal" onclick="mudarAba('financeiro-mensal')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 master-only">
+            <button id="btn-aba-financeiro-mensal" onclick="mudarAba('financeiro-mensal')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 adm-geral">
                 <span class="material-icons text-xs">calendar_month</span> Mensal
             </button>
             <button id="btn-aba-historico-operacional" onclick="mudarAba('historico-operacional')" class="hidden snap-center px-3 py-2 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1.5 text-gray-400 adm-geral">
@@ -512,7 +536,15 @@
             </div>
 
             <div id="aba-vendas-diarias" class="space-y-4 hidden w-full">
-                <section id="relatorio-diario-caixa" class="caixa-relatorio-only bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3">
+                <section class="turno-v19 hidden" aria-label="Gestão de turno">
+                    <div class="turno-v19-heading"><div><h2>Gestão de turno</h2><p data-turno-info>A sincronizar…</p></div><span data-turno-estado class="turno-v19-pill" aria-live="polite">A sincronizar</span></div>
+                    <div class="turno-v19-meta"><div><small>Aberto por</small><strong data-turno-abertura>—</strong></div><div><small>Fechado por</small><strong data-turno-fecho>—</strong></div><div><small>Mesas abertas</small><strong data-turno-mesas>0</strong></div></div>
+                    <div class="turno-v19-actions">
+                        <button type="button" data-turno-abrir onclick="abrirTurnoGeral()" class="turno-v19-open"><span class="material-icons">play_circle</span> Abrir turno</button>
+                        <button type="button" data-turno-fechar onclick="fecharTurnoGeral()" class="turno-v19-close"><span class="material-icons">work_history</span> Fechar turno</button>
+                    </div>
+                </section>
+                <section id="relatorio-diario-caixa" class="turno-relatorio-only bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div><h2 class="text-sm font-black text-amber-400 uppercase tracking-wide">Relatório por turno</h2><p class="text-[10px] text-gray-500 mt-1">Vendas e entradas de stock associadas ao mesmo turno, mesmo quando atravessa a meia-noite.</p></div>
                         <button type="button" onclick="imprimirRelatorioTurnoCaixa()" class="rounded-lg bg-amber-600 hover:bg-amber-500 text-gray-950 font-black text-xs px-3 py-2"><span class="material-icons text-xs align-middle">print</span> Imprimir relatório</button>
@@ -543,11 +575,11 @@
                             <p id="rel-turno-faturado" class="text-base font-mono font-black text-emerald-400">0,00 MT</p>
                             <p class="text-[9px] text-gray-600 mt-0.5">Mantida até ao fecho manual do turno</p>
                         </div>
-                        <div class="hidden master-only">
+                        <div class="hidden adm-geral">
                             <p class="text-[9px] uppercase font-bold text-gray-500">Custo de bebidas</p>
                             <p id="rel-turno-custo" class="text-base font-mono font-black text-red-400">0,00 MT</p>
                         </div>
-                        <div class="hidden master-only">
+                        <div class="hidden adm-geral">
                             <p class="text-[9px] uppercase font-bold text-gray-500">Resultado de bebidas</p>
                             <p id="rel-turno-lucro" class="text-base font-mono font-black text-amber-500">0,00 MT</p>
                         </div>
@@ -564,28 +596,6 @@
                     <div id="rel-turno-lista-entradas" class="grid grid-cols-2 gap-2 text-[11px]"></div>
                 </div>
 
-                <section class="hidden admin-fechos-only bg-gray-900 border border-amber-900/60 p-4 rounded-2xl space-y-3">
-                    <div class="flex items-start gap-2">
-                        <span class="material-icons text-amber-400 text-base">inventory</span>
-                        <div>
-                            <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest">Operação autorizada ao Administrador</p>
-                            <h3 class="text-sm font-black text-gray-100">Fechos de período</h3>
-                            <p class="text-[10px] text-gray-500 mt-1">Apenas executa os fechos. Custos, lucros, margens e relatórios financeiros permanecem exclusivos do Master.</p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <button onclick="fecharTurnoGeral()" class="bg-amber-950 hover:bg-amber-900 border border-amber-800 text-amber-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 uppercase tracking-wider">
-                            <span class="material-icons text-xs">work_history</span> Fechar turno
-                        </button>
-                        <button onclick="fecharSemanaDefinitiva()" class="bg-blue-950 hover:bg-blue-900 border border-blue-800 text-blue-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 uppercase tracking-wider">
-                            <span class="material-icons text-xs">calendar_view_week</span> Fechar semana
-                        </button>
-                        <button onclick="fecharMesDefinitivo()" class="bg-red-950 hover:bg-red-900 border border-red-800 text-red-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 uppercase tracking-wider">
-                            <span class="material-icons text-xs">lock</span> Fechar mês
-                        </button>
-                    </div>
-                </section>
-
                 <div id="indicadores-financeiros-macro" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 adm-geral">
                     <div class="bg-gray-900 border border-gray-800 p-3.5 rounded-xl flex justify-between items-center">
                         <span class="text-[10px] text-gray-500 uppercase font-black tracking-wider">Faturação do turno</span>
@@ -595,7 +605,7 @@
                         <span class="text-[10px] text-gray-500 uppercase font-black tracking-wider">Despesas do turno</span>
                         <span id="hoje-despesas" class="font-mono font-black text-red-400">0,00 MT</span>
                     </div>
-                    <div class="hidden bg-gray-900 border border-gray-800 p-3.5 rounded-xl flex justify-between items-center master-only">
+                    <div class="hidden bg-gray-900 border border-gray-800 p-3.5 rounded-xl flex justify-between items-center adm-geral">
                         <span class="text-[10px] text-gray-500 uppercase font-black tracking-wider">Resultado de bebidas</span>
                         <span id="hoje-lucro" class="font-mono font-black text-amber-500">0,00 MT</span>
                     </div>
@@ -611,6 +621,9 @@
                         <h3 class="text-xs font-black text-gray-400 uppercase tracking-wider">Registar Saída / Sangria</h3>
                         <input type="text" id="desdespesa-desc" placeholder="Ex: Compra de Gelo" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-sm text-gray-200">
                         <input type="number" id="despesa-valor" placeholder="Valor (MT)" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-sm text-gray-200">
+                        <label class="text-[10px] text-gray-400">Data da despesa
+                            <input type="date" id="despesa-data" required class="mt-1 w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2 text-sm text-gray-200">
+                        </label>
                         <button onclick="adicionarDespesa()" class="w-full bg-red-900/40 hover:bg-red-900/60 border border-red-800 text-red-200 font-bold py-2.5 px-4 rounded-xl text-xs transition">Gravar Gasto</button>
                         
                         <p class="text-[10px] font-black text-gray-500 uppercase tracking-wider pt-2">Detalhamento de Despesas:</p>
@@ -669,7 +682,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2"><label for="filtro-auditoria-operacional" class="text-xs text-gray-400">Filtrar:</label>
                         <select id="filtro-auditoria-operacional" onchange="renderizarHistoricoOperacional()" class="bg-gray-950 border border-gray-700 rounded-lg p-2 text-gray-100 text-xs">
-                            <option value="todos">Todos os acontecimentos</option><option value="venda_reaberta">Conta reaberta</option><option value="venda_apagada">Conta fechada apagada</option>
+                            <option value="todos">Todos os acontecimentos</option><option value="turno_aberto">Turno aberto</option><option value="turno_fechado">Turno fechado</option><option value="ano_fechado">Ano fechado</option><option value="venda_reaberta">Conta reaberta</option><option value="venda_apagada">Conta fechada apagada</option>
                             <option value="stock_entrada">Entrada de stock</option><option value="stock_perda">Perda/quebra de stock</option>
                             <option value="stock_ajuste">Ajuste manual de stock</option><option value="stock_categoria">Alteração de categoria com ajuste</option>
                             <option value="stock_inicial">Stock inicial</option>
@@ -680,23 +693,28 @@
                     <p class="text-[11px] text-gray-500">São mostrados os 150 acontecimentos mais recentes. O histórico começa a registar estas operações a partir da instalação desta actualização.</p>
                 </div>
             </section>
-            <div id="aba-financeiro-mensal" class="space-y-4 hidden master-only w-full">
+            <div id="aba-financeiro-mensal" class="space-y-4 hidden adm-relatorio-tab w-full">
+                <section class="turno-v19 hidden" aria-label="Gestão de turno">
+                    <div class="turno-v19-heading"><div><h2>Gestão de turno</h2><p data-turno-info>A sincronizar…</p></div><span data-turno-estado class="turno-v19-pill" aria-live="polite">A sincronizar</span></div>
+                    <div class="turno-v19-meta"><div><small>Aberto por</small><strong data-turno-abertura>—</strong></div><div><small>Fechado por</small><strong data-turno-fecho>—</strong></div><div><small>Mesas abertas</small><strong data-turno-mesas>0</strong></div></div>
+                    <div class="turno-v19-actions">
+                        <button type="button" data-turno-abrir onclick="abrirTurnoGeral()" class="turno-v19-open"><span class="material-icons">play_circle</span> Abrir turno</button>
+                        <button type="button" data-turno-fechar onclick="fecharTurnoGeral()" class="turno-v19-close"><span class="material-icons">work_history</span> Fechar turno</button>
+                    </div>
+                </section>
                 <section class="bg-gray-900 border border-gray-800 p-4 rounded-2xl space-y-3">
                     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-gray-800 pb-3">
                         <div>
-                            <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest">Exclusivo do Master</p>
+                            <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest">Admin e Master</p>
                             <h2 class="text-sm font-black text-gray-100">Fechos de período</h2>
-                            <p class="text-[10px] text-gray-500 mt-1">Arquive primeiro o turno; depois consolide os turnos em semana e as semanas em mês.</p>
+                            <p class="text-[10px] text-gray-500 mt-1">Consulte os acumulados e encerre o mês ou o ano quando estiverem concluídos.</p>
                         </div>
                         <div id="container-btn-fechar-mes" class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
-                            <button onclick="fecharTurnoGeral()" class="bg-amber-950 hover:bg-amber-900 border border-amber-800 text-amber-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 shadow-lg uppercase tracking-wider">
-                                <span class="material-icons text-xs">work_history</span> Fechar turno
-                            </button>
-                            <button onclick="fecharSemanaDefinitiva()" class="bg-blue-950 hover:bg-blue-900 border border-blue-800 text-blue-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 shadow-lg uppercase tracking-wider">
-                                <span class="material-icons text-xs">calendar_view_week</span> Fechar semana
-                            </button>
                             <button onclick="fecharMesDefinitivo()" class="bg-red-950 hover:bg-red-900 border border-red-800 text-red-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 shadow-lg uppercase tracking-wider">
                                 <span class="material-icons text-xs">lock</span> Fechar mês
+                            </button>
+                            <button onclick="fecharAnoDefinitivo()" class="bg-amber-950 border border-amber-800 text-amber-300 px-4 py-2.5 rounded-xl text-xs font-black transition flex items-center justify-center gap-1 uppercase tracking-wider">
+                                <span class="material-icons text-xs">event</span> Fechar ano
                             </button>
                         </div>
                     </div>
@@ -730,7 +748,7 @@
                 <div class="bg-gradient-to-r from-amber-950/40 to-gray-900 border border-amber-900/60 p-4 rounded-2xl">
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <div>
-                            <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest">Apenas Master</p>
+                            <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest">Admin e Master</p>
                             <h2 class="text-sm font-black text-gray-100">Dashboard Executivo</h2>
                         </div>
                         <span class="material-icons text-amber-500">dashboard</span>
@@ -821,6 +839,11 @@
                 </section>
 
                 <section class="bg-gray-900 border border-gray-800 p-4 rounded-2xl">
+                    <h3 class="text-xs font-black text-emerald-400 uppercase tracking-wider mb-3">Recebimentos por método de pagamento</h3>
+                    <div id="relatorio-pagamentos-lista" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </section>
+
+                <section class="bg-gray-900 border border-gray-800 p-4 rounded-2xl">
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <div>
                             <h3 class="text-xs font-black text-amber-400 uppercase tracking-wider">Sangrias / despesas no período</h3>
@@ -898,7 +921,7 @@
                             <label class="text-[10px] uppercase font-bold text-gray-500">Nível de Permissão (Poderes):</label>
                             <select id="novo-user-permissao" class="w-full bg-gray-950 border border-gray-800 rounded-xl px-3 py-2.5 text-sm text-gray-200">
                                 <option value="funcionario">Caixa (Acesso restrito, faturador)</option>
-                                <option value="admin">Administrador (operações, sem Admin nem Mensal)</option>
+                                <option value="admin">Administrador (operações e relatórios de gestão)</option>
                                 <option value="master">Master (Dono, controlo total financeiro e de utilizadores)</option>
                             </select>
                         </div>
@@ -946,6 +969,25 @@
       <div class="ms-fecho-card rounded-2xl border border-amber-700/60 bg-gray-900 p-5 shadow-2xl">
         <h2 id="ms-fecho-titulo" class="text-base font-black text-amber-300">Como deseja fechar a conta?</h2>
         <p id="ms-fecho-resumo" class="mt-2 mb-5 text-sm text-gray-300">Confirme a mesa e o valor antes de fechar.</p>
+        <div class="ms-pagamento-bloco">
+          <label for="ms-metodo-pagamento">Método de pagamento
+            <select id="ms-metodo-pagamento" onchange="alterarMetodoPagamentoFecho(this.value)">
+              <option value="numerario">Numerário</option>
+              <option value="m_pesa">M-Pesa</option>
+              <option value="e_mola">e-Mola</option>
+              <option value="cartao">Cartão</option>
+              <option value="transferencia">Transferência</option>
+              <option value="dividir">Dividir conta</option>
+            </select>
+          </label>
+          <div id="ms-dividir-painel" class="ms-dividir-painel hidden">
+            <div class="flex items-center justify-between gap-2"><strong class="text-xs text-gray-200">Pagamentos da mesa</strong><button type="button" onclick="adicionarMembroPagamento()" class="rounded-lg border border-emerald-700 bg-emerald-950/40 px-2 py-1.5 text-[10px] font-black text-emerald-300">+ Adicionar membro</button></div>
+            <div class="ms-dividir-cabecalho"><span>Membro</span><span>Valor (MT)</span><span></span></div>
+            <div id="ms-dividir-linhas" class="grid gap-2"></div>
+            <div class="ms-dividir-resumo"><span>Distribuído: <strong id="ms-dividir-distribuido">0,00 MT</strong></span><span>Restante: <strong id="ms-dividir-restante">0,00 MT</strong></span></div>
+            <p id="ms-dividir-erro" class="ms-dividir-erro hidden"></p>
+          </div>
+        </div>
         <div class="space-y-2">
           <button id="ms-fechar-apenas" type="button" onclick="confirmarFechoConta(false)" class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-black text-gray-950">Fechar apenas</button>
           <button id="ms-fechar-imprimir" type="button" onclick="confirmarFechoConta(true)" class="w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-black text-gray-950">Fechar e imprimir recibo</button>
@@ -1115,7 +1157,7 @@
             stock_perda:'Perda de stock',stock_ajuste:'Ajuste manual de stock',
             stock_categoria:'Alteração de categoria',stock_inicial:'Stock inicial',
             usuario_criado:'Utilizador criado',usuario_eliminado:'Utilizador eliminado',
-            venda_reaberta:'Conta fechada reaberta'
+            venda_reaberta:'Conta fechada reaberta', turno_aberto:'Turno aberto', turno_fechado:'Turno fechado', ano_fechado:'Ano fechado'
         });
         function criarEventoAuditoriaOperacional(tipo, titulo, detalhes = {}) {
             return {
@@ -1124,7 +1166,7 @@
                 actorUsername:String(usuarioAtivo?.username||'Sem identificação').slice(0,60),
                 actorName:String(usuarioAtivo?.nome||usuarioAtivo?.username||'Sem identificação').slice(0,80),
                 actorRole:String(usuarioAtivo?.permissao||'desconhecido'),
-                criadoEm:firebase.database.ServerValue.TIMESTAMP, versao:'1.0.16'
+                criadoEm:firebase.database.ServerValue.TIMESTAMP, versao:'1.0.19'
             };
         }
         // Histórico operacional local: o evento e o movimento são uma escrita
@@ -1137,7 +1179,8 @@
             return atualizacoes;
         }
         function guardarAlteracoesComAuditoria(atualizacoes) {
-            return db.ref().update(atualizacoes);
+            const operacional=Object.keys(atualizacoes).some(k=>/^(mesas|vendas_dia|despesas|entradas_turno|perdas_stock)\//.test(k));
+            return operacional ? guardarMovimentoTurno(atualizacoes) : db.ref().update(atualizacoes);
         }
         function escaparTextoAuditoria(valor) {
             return String(valor??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1191,6 +1234,126 @@
         let usuarios = [];
         let mesas = [];
         let despesasTurno = [];
+        let turnoAtual = null, turnoCarregado = false, turnoOcupado = false, firebaseLigado = false;
+        let turnoConfirmacaoId = null;
+        const CAMINHO_TURNO = 'turno_atual';
+
+        function temPermissaoTurno() {
+            return !acessoConfiguracaoInicialAtivo && ['funcionario','admin','master'].includes(usuarioAtivo?.permissao);
+        }
+        function turnoAberto() { return turnoAtual?.estado === 'aberto' && !!turnoAtual?.id; }
+        function exigirTurnoAberto() {
+            if (!temPermissaoTurno()) { alert('Inicie sessão para operar.'); return false; }
+            if (!turnoCarregado || !firebaseLigado) { alert('Aguarde a ligação ao servidor.'); return false; }
+            if (!turnoAberto()) { alert('Abra o turno em Movimentos antes de registar operações.'); return false; }
+            return true;
+        }
+        function actorTurno() {
+            return {nome: String(usuarioAtivo?.nome || usuarioAtivo?.username || ''), username: String(usuarioAtivo?.username || ''), perfil: String(usuarioAtivo?.permissao || '')};
+        }
+        function nomePerfilTurno(perfil) { return ({funcionario:'Caixa',admin:'Admin',master:'Master'})[perfil] || ''; }
+        function formatarHoraTurno(ts) { return Number(ts)>0 ? new Date(Number(ts)).toLocaleString('pt-MZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—'; }
+        function descreverResponsavelTurno(reg, acao) {
+            const abrir = acao === 'abertura';
+            const nome = reg?.[abrir?'abertoPor':'fechadoPor'];
+            const perfil = reg?.[abrir?'abertoPerfil':'fechadoPerfil'];
+            const hora = reg?.[abrir?'abertoEm':'fechadoEm'];
+            return nome ? [nome,nomePerfilTurno(perfil),formatarHoraTurno(hora)].filter(Boolean).join(' · ') : 'Não registado';
+        }
+        function atualizarInterfaceTurno() {
+            const autorizado = temPermissaoTurno(), aberto = turnoAberto();
+            const disponivel = autorizado && turnoCarregado && firebaseLigado && !turnoOcupado;
+            document.querySelectorAll('.turno-v19').forEach(el=>el.classList.toggle('hidden',!autorizado));
+            document.querySelectorAll('[data-turno-estado]').forEach(el=>{
+                el.textContent = !turnoCarregado ? 'A sincronizar' : !firebaseLigado ? 'Sem ligação' : aberto ? 'Turno aberto' : 'Turno fechado';
+                el.dataset.status = turnoCarregado && firebaseLigado ? (aberto?'aberto':'fechado') : '';
+            });
+            document.querySelectorAll('[data-turno-info]').forEach(el=>el.textContent = aberto ? 'Data operacional: '+(turnoAtual.dataTurno || '—')+(mesas.length?' · Feche todas as mesas antes do fecho.':'') : 'Abra um turno para iniciar as operações.');
+            document.querySelectorAll('[data-turno-abertura]').forEach(el=>el.textContent=turnoAtual ? descreverResponsavelTurno(turnoAtual,'abertura') : '—');
+            document.querySelectorAll('[data-turno-fecho]').forEach(el=>el.textContent=turnoAtual && !aberto ? descreverResponsavelTurno(turnoAtual,'fecho') : '—');
+            document.querySelectorAll('[data-turno-mesas]').forEach(el=>el.textContent=String(mesas.length));
+            document.querySelectorAll('[data-turno-abrir]').forEach(el=>el.disabled=!disponivel||aberto);
+            document.querySelectorAll('[data-turno-fechar]').forEach(el=>el.disabled=!disponivel||!aberto||mesas.length>0);
+        }
+        function listaRaiz(root, ramo, normalizador = normalizarMovimentoDatado, aliases = []) {
+            return normalizarColecaoFirebase(sanitizarDadosRecebidos(root?.[ramo]),{aliases,normalizador});
+        }
+        function escreverCaminhoRaiz(root,caminho,valor) {
+            const partes=caminho.split('/'); let atual=root;
+            for (const k of partes.slice(0,-1)) {
+                if (!atual[k] || typeof atual[k] !== 'object') atual[k]={};
+                if (Array.isArray(atual[k])) atual[k]=Object.fromEntries(Object.entries(atual[k]).filter(([,v])=>v!=null));
+                atual=atual[k];
+            }
+            const chave=partes.at(-1);
+            if (valor === null) delete atual[chave];
+            else if (valor && typeof valor === 'object' && valor['.sv'] && typeof valor['.sv'] === 'object' && 'increment' in valor['.sv']) {
+                atual[chave]=numeroSeguro(atual[chave],0)+numeroSeguro(valor['.sv'].increment,0);
+                if(caminho.startsWith('produtos/') && caminho.endsWith('/stock') && atual[chave]<0) throw new Error('Stock insuficiente.');
+            } else atual[chave]=valor;
+        }
+        async function transacaoRaizTurno(mutacao) {
+            if (!firebaseLigado) throw new Error('Sem ligação ao servidor.');
+            const ref = db.ref();
+            let escuta;
+            try {
+            await new Promise((resolve,reject)=>{escuta=snapshot=>resolve(snapshot);ref.on('value',escuta,reject);});
+            let motivo='';
+            const resposta=await ref.transaction(root=>{
+                // Nunca substituir uma raiz que ainda não foi carregada.
+                if (!root || typeof root!=='object') { motivo='Base de dados indisponível.'; return; }
+                try { motivo=''; return mutacao(root); }
+                catch(erro){ motivo=erro.message; return; }
+            },undefined,false);
+            if(!resposta.committed) throw new Error(motivo || 'Operação concorrente. Actualize e tente novamente.');
+            return resposta.snapshot.val();
+            } finally { if(escuta) ref.off('value',escuta); }
+        }
+        async function guardarMovimentoTurno(alteracoes) {
+            if (!temPermissaoTurno() || !turnoAberto()) throw new Error('Abra o turno antes de registar movimentos.');
+            const id=turnoAtual.id;
+            return transacaoRaizTurno(root=>{
+                if(root[CAMINHO_TURNO]?.estado!=='aberto'||root[CAMINHO_TURNO]?.id!==id) throw new Error('O turno foi alterado. Actualize e tente novamente.');
+                // Não recriar uma mesa ou venda que outro dispositivo já fechou/eliminou.
+                for(const caminho of Object.keys(alteracoes)) {
+                    const [ramo,chave,...resto]=caminho.split('/');
+                    if(ramo==='mesas' && (resto.length || alteracoes[caminho]===null) && !root.mesas?.[chave]) throw new Error('A mesa já não está aberta.');
+                    if(ramo==='vendas_dia' && alteracoes[caminho]===null && !root.vendas_dia?.[chave]) throw new Error('A venda já não está disponível.');
+                    if(ramo==='despesas' && (resto.length||alteracoes[caminho]===null) && !root.despesas?.[chave]) throw new Error('A despesa já não está disponível.');
+                }
+                for(const [caminho,valor] of Object.entries(alteracoes)) escreverCaminhoRaiz(root,caminho,valor);
+                return root;
+            });
+        }
+        async function abrirTurnoGeral() {
+            if(!temPermissaoTurno()||!turnoCarregado||!firebaseLigado||turnoOcupado) return;
+            if(turnoAberto()) return alert('Já existe um turno aberto.');
+            if(!confirm('Confirma a abertura do turno?')) return;
+            turnoOcupado=true; atualizarInterfaceTurno();
+            const actor=actorTurno(), agora=Date.now(), id='turno_'+db.ref(CAMINHO_TURNO).push().key;
+            try {
+                const raiz=await transacaoRaizTurno(root=>{
+                    if(root[CAMINHO_TURNO]?.estado==='aberto') throw new Error('Já existe um turno aberto.');
+                    const vendas=listaRaiz(root,'vendas_dia',normalizarVendaRecebida,['vendas_dia','vendas']);
+                    const despesas=listaRaiz(root,'despesas',normalizarDespesaDetalhada,['despesas']);
+                    const entradas=listaRaiz(root,'entradas_turno',normalizarMovimentoDatado,['entradas_turno']);
+                    const anteriores=listaRaiz(root,'historico_detalhado',normalizarHistoricoDetalhadoRecebido,['historico_detalhado']).filter(x=>x.tipo==='turno-detalhado');
+                    const ultima=Math.max(0,Number(root[CAMINHO_TURNO]?.fechadoEm)||0,...anteriores.map(x=>x.fechadoEm||timestampMovimento(x)));
+                    const perdas=listaRaiz(root,'perdas_stock',normalizarMovimentoDatado,['perdas_stock']).filter(x=>!x.dataTurno && timestampMovimento(x)>=ultima);
+                    const pendentes=[...vendas,...despesas,...entradas,...perdas].map(timestampMovimento).filter(t=>t>0);
+                    const inicio=pendentes.length?Math.min(agora,...pendentes):agora;
+                    const estado={id,estado:'aberto',abertoEm:agora,abertoPor:actor.nome,abertoUsername:actor.username,abertoPerfil:actor.perfil,inicioMovimentosEm:inicio,dataTurno:formatarDataInput(new Date(inicio))};
+                    root[CAMINHO_TURNO]=estado;
+                    const audit={}; anexarEventoAuditoria(audit,'turno_aberto','Turno aberto',{turnoId:id,pendentesMigrados:pendentes.length});
+                    for(const [k,v] of Object.entries(audit)) escreverCaminhoRaiz(root,k,v);
+                    return root;
+                });
+                turnoAtual=raiz[CAMINHO_TURNO]; atualizarPainelVendas(); atualizarRelatoriosAutomaticos();
+                window.MuchBarNative?.showToast('Turno aberto com sucesso.','success');
+            } catch(erro) { alert(erro.message || 'Não foi possível abrir o turno.'); reportarErroFirebase('abrir turno',erro); }
+            finally { turnoOcupado=false; atualizarInterfaceTurno(); }
+        }
+
         let vendasCronologicas = [];
         let historicoMensal = [];
         let historicoDetalhado = [];
@@ -1354,6 +1517,8 @@
         function normalizarDespesaDetalhada(despesa) {
             return {
                 ...normalizarMovimentoDatado(despesa),
+                dataDespesa: String(despesa?.dataDespesa || "").slice(0,10),
+                dataRegistoOriginal: Number(despesa?.dataRegistoOriginal ?? timestampMovimento(despesa)) || 0,
                 descricao: String(despesa?.descricao ?? despesa?.nome ?? 'Despesa sem descrição').trim().slice(0, 120),
                 valor: Math.max(0, numeroSeguro(despesa?.valor, 0))
             };
@@ -1409,6 +1574,14 @@
                 total: numeroSeguro(venda.total, 0),
                 custoTotal: numeroSeguro(venda.custoTotal, 0),
                 lucroTotal: numeroSeguro(venda.lucroTotal, 0),
+                metodoPagamento: String(venda.metodoPagamento || '').slice(0, 30),
+                metodoPagamentoTexto: String(venda.metodoPagamentoTexto || metodoPagamentoTexto(venda.metodoPagamento)).slice(0, 50),
+                pagamentos: paraLista(venda.pagamentos, { incluirIdDaChave: false }).map(item => ({
+                    membro: String(item?.membro || '').slice(0, 80),
+                    valor: Math.max(0, numeroSeguro(item?.valor, 0)),
+                    metodo: String(item?.metodo || '').slice(0, 30),
+                    metodoTexto: String(item?.metodoTexto || metodoPagamentoTexto(item?.metodo)).slice(0, 50)
+                })),
                 criadaEm: numeroSeguro(venda.criadaEm ?? venda.timestamp, numeroSeguro(venda.id, Date.now())),
                 produtos: paraLista(venda.produtos).map((produto) => ({
                     ...produto,
@@ -1708,6 +1881,7 @@
         function carregarEEscutarFirebase() {
             db.ref('.info/connected').on('value', (snapshot) => {
                 const conectado = snapshot.val() === true;
+                firebaseLigado=conectado; atualizarInterfaceTurno();
                 const indicador = document.getElementById('firebase-status');
                 const indicadorLogin = document.getElementById('login-sync-indicator');
                 const textoLogin = document.getElementById('login-sync-text');
@@ -1721,6 +1895,11 @@
                 }
                 if (textoLogin) textoLogin.textContent = conectado ? 'Ligação segura estabelecida' : 'Sem ligação ao servidor';
             });
+
+            db.ref(CAMINHO_TURNO).on('value',snapshot=>{
+                turnoAtual=snapshot.val(); turnoCarregado=true; atualizarInterfaceTurno();
+                if(usuarioAtivo){atualizarPainelVendas(); atualizarRelatoriosAutomaticos();}
+            },erro=>{turnoCarregado=false; atualizarInterfaceTurno(); reportarErroFirebase('ler estado do turno',erro);});
 
             db.ref('subcategoriasMap').on('value', (snapshot) => {
                 const dados = sanitizarDadosRecebidos(snapshot.val());
@@ -1812,6 +1991,7 @@
             db.ref('mesas').on('value', (snapshot) => {
                 const dados = sanitizarDadosRecebidos(snapshot.val());
                 carregarMesasRecebidas(dados);
+                atualizarInterfaceTurno();
                 if (usuarioAtivo) {
                     atualizarPainelMesas();
                     if (mesaSelecionadaId) {
@@ -1830,10 +2010,7 @@
                 const dados = sanitizarDadosRecebidos(snapshot.val());
                 despesasTurno = normalizarColecaoFirebase(dados, {
                     aliases: ['despesas'],
-                    normalizador: (despesa) => ({
-                        ...normalizarMovimentoDatado(despesa),
-                        valor: numeroSeguro(despesa?.valor, 0)
-                    })
+                    normalizador: normalizarDespesaDetalhada
                 });
                 if (usuarioAtivo) {
                     atualizarPainelVendas();
@@ -1871,7 +2048,7 @@
                     aliases: ['historico_detalhado'],
                     normalizador: normalizarHistoricoDetalhadoRecebido
                 });
-                if (usuarioAtivo) atualizarRelatoriosAutomaticos();
+                if (usuarioAtivo) { atualizarRelatoriosAutomaticos(); listarTurnosRelatorioCaixa(); }
             });
             
             db.ref('entradas_turno').on('value', (snapshot) => {
@@ -2251,6 +2428,7 @@
         }
 
         async function eliminarMesaVaziaAtual() {
+            if (!exigirTurnoAberto()) return;
             if(!mesaSelecionadaId) return;
             const mesa = mesas.find(m => idsIguais(m.id, mesaSelecionadaId));
             if(!mesa) return;
@@ -2275,7 +2453,7 @@
                 devolucoes.forEach((quantidade, chaveProduto) => {
                     atualizacoes[`produtos/${chaveProduto}/stock`] = incrementoFirebase(quantidade);
                 });
-                await db.ref().update(atualizacoes);
+                await guardarMovimentoTurno(atualizacoes);
                 fecharVisualizacaoMesa();
             } catch (erro) {
                 stocksAnteriores.forEach((estadoAnterior) => {
@@ -2319,6 +2497,7 @@
         }
 
         async function ajustarQuantidadeItem(prodId, alteracao, mesaId) {
+            if (!exigirTurnoAberto()) return;
             if (operacaoMesaEmCurso || ![-1, 1].includes(alteracao)) return;
             operacaoMesaEmCurso = true;
             let mesa;
@@ -2375,7 +2554,7 @@
                 atualizarItensComanda(mesa);
                 atualizarBotaoComandaMobile(mesa);
                 renderizarBotoesProdutos();
-                await db.ref().update(atualizacoes);
+                await guardarMovimentoTurno(atualizacoes);
             } catch (erro) {
                 if (mesa) {
                     mesa.itens = itensAnteriores;
@@ -2392,6 +2571,7 @@
         }
 
         async function adicionarItemMesa(prodId) {
+            if (!exigirTurnoAberto()) return;
             const idMesaSolicitada = normalizarId(mesaSelecionadaId);
             const idProdutoSolicitado = normalizarId(prodId);
             if (!idMesaSolicitada || !idProdutoSolicitado || operacaoMesaEmCurso) return;
@@ -2461,7 +2641,7 @@
                 atualizarItensComanda(mesa);
                 atualizarBotaoComandaMobile(mesa);
                 renderizarBotoesProdutos();
-                await db.ref().update(atualizacoes);
+                await guardarMovimentoTurno(atualizacoes);
 
                 const feedback = document.getElementById('ultimo-item-adicionado');
                 if (feedback) {
@@ -2569,7 +2749,8 @@
 
         function aplicarRestricoesPermissao() {
             if (!usuarioAtivo) return;
-            document.querySelectorAll('.caixa-relatorio-only').forEach(el => el.classList.toggle('hidden', ['admin','master'].includes(usuarioAtivo.permissao)));
+            document.querySelectorAll('.turno-relatorio-only,.turno-v19').forEach(el => el.classList.toggle('hidden', !temPermissaoTurno()));
+            atualizarInterfaceTurno();
             const configuracaoInicial = emConfiguracaoInicialMaster();
             const masterAutenticado = temPermissaoMaster();
 
@@ -2604,9 +2785,10 @@
             }
 
             const containerBtnMes = document.getElementById('container-btn-fechar-mes');
+            document.querySelectorAll('.adm-relatorio-tab').forEach(el => el.classList.toggle('hidden', !temPermissaoAdministrativa() || document.body.dataset.activeTab !== 'financeiro-mensal'));
             if (containerBtnMes) {
-                containerBtnMes.classList.toggle('hidden', !masterAutenticado);
-                containerBtnMes.classList.toggle('flex', masterAutenticado);
+                containerBtnMes.classList.toggle('hidden', !temPermissaoAdministrativa());
+                containerBtnMes.classList.toggle('flex', temPermissaoAdministrativa());
             }
 
             if (masterAutenticado) {
@@ -2621,7 +2803,8 @@
             }
 
             const abaActual = document.body.dataset.activeTab;
-            const relatorioSemPermissao = abaActual === 'financeiro-mensal' && !temPermissaoMaster();
+            if (temPermissaoAdministrativa()) atualizarTabelaMensal();
+            const relatorioSemPermissao = abaActual === 'financeiro-mensal' && !temPermissaoAdministrativa();
             const adminSemPermissao = abaActual === 'produtos' && !temPermissaoMaster() && !configuracaoInicial;
             const historicoSemPermissao = abaActual === 'historico-operacional' && !temPermissaoAdministrativa();
             if (relatorioSemPermissao || adminSemPermissao || historicoSemPermissao) mudarAba('home');
@@ -2651,6 +2834,7 @@
                 despesas: null,
                 mesas: null,
                 entradas_turno: null,
+                turno_atual: null,
                 perdas_stock: null,
                 historico_mes: null,
                 historico_detalhado: null
@@ -2663,6 +2847,7 @@
         }
 
         async function criarNovaMesa() {
+            if (!exigirTurnoAberto()) return;
             const inp = document.getElementById('novo-nome-mesa');
             let nomeMesa = inp.value.trim();
             if (!nomeMesa || nomeMesa === "+") {
@@ -2677,7 +2862,7 @@
             };
 
             try {
-                await db.ref(`mesas/${novaMesa.id}`).set(novaMesa);
+                await guardarMovimentoTurno({[`mesas/${novaMesa.id}`]: novaMesa});
                 if (!mesas.some((mesa) => idsIguais(mesa.id, novaMesa.id))) mesas = [...mesas, novaMesa];
                 atualizarPainelMesas();
                 inp.value = "";
@@ -2795,6 +2980,86 @@
         // confirmar a gravação efectiva da venda no Realtime Database.
         let fechoContaEmCurso = false;
         let mesaPendenteFechoId = null;
+        let pagamentosFecho = [];
+        const METODOS_PAGAMENTO = Object.freeze({
+            numerario: 'Numerário', m_pesa: 'M-Pesa', e_mola: 'e-Mola',
+            cartao: 'Cartão', transferencia: 'Transferência'
+        });
+
+        function metodoPagamentoTexto(metodo) {
+            return METODOS_PAGAMENTO[metodo] || (metodo === 'dividir' ? 'Dividir conta' : 'Não indicado');
+        }
+
+        function totalMesaPendente() {
+            const mesa = mesas.find(m => idsIguais(m.id, mesaPendenteFechoId));
+            return mesa ? mesa.itens.reduce((acc, item) => acc + numeroSeguro(item.preco, 0) * numeroSeguro(item.qtd, 0), 0) : 0;
+        }
+
+        function actualizarResumoPagamentos() {
+            const total = totalMesaPendente();
+            const distribuido = pagamentosFecho.reduce((soma, item) => soma + numeroSeguro(item.valor, 0), 0);
+            const restante = total - distribuido;
+            const totalEl = document.getElementById('ms-dividir-distribuido');
+            const restanteEl = document.getElementById('ms-dividir-restante');
+            if (totalEl) totalEl.textContent = `${distribuido.toFixed(2)} MT`;
+            if (restanteEl) restanteEl.textContent = `${restante.toFixed(2)} MT`;
+            if (restanteEl) restanteEl.className = restante < -0.005 ? 'text-red-300' : Math.abs(restante) <= 0.005 ? 'text-emerald-300' : 'text-amber-300';
+            const erro = document.getElementById('ms-dividir-erro');
+            if (erro) {
+                erro.textContent = restante < -0.005 ? 'O total distribuído ultrapassa o valor da mesa.' : Math.abs(restante) <= 0.005 ? '' : 'Distribua exactamente o total da mesa antes de fechar.';
+                erro.classList.toggle('hidden', Math.abs(restante) <= 0.005);
+            }
+        }
+
+        function renderizarPagamentosFecho() {
+            const container = document.getElementById('ms-dividir-linhas');
+            if (!container) return;
+            container.innerHTML = pagamentosFecho.map((item, indice) => `<div class="ms-dividir-linha">
+                <input type="text" maxlength="80" placeholder="Nome do membro" value="${escaparRelatorioCaixa(item.membro || '')}" oninput="actualizarMembroPagamento(${indice}, 'membro', this.value)">
+                <input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="${numeroSeguro(item.valor, 0).toFixed(2)}" oninput="actualizarMembroPagamento(${indice}, 'valor', this.value)">
+                <button type="button" onclick="removerMembroPagamento(${indice})" aria-label="Remover membro">×</button>
+                <select class="col-span-3" onchange="actualizarMembroPagamento(${indice}, 'metodo', this.value)">${Object.entries(METODOS_PAGAMENTO).map(([valor, texto]) => `<option value="${valor}" ${item.metodo === valor ? 'selected' : ''}>${texto}</option>`).join('')}</select>
+            </div>`).join('');
+            actualizarResumoPagamentos();
+        }
+
+        function adicionarMembroPagamento() {
+            pagamentosFecho.push({ membro: '', valor: 0, metodo: 'numerario' });
+            renderizarPagamentosFecho();
+        }
+
+        function removerMembroPagamento(indice) {
+            pagamentosFecho.splice(indice, 1);
+            renderizarPagamentosFecho();
+        }
+
+        function actualizarMembroPagamento(indice, campo, valor) {
+            if (!pagamentosFecho[indice]) return;
+            pagamentosFecho[indice][campo] = campo === 'valor' ? Math.max(0, numeroSeguro(valor, 0)) : String(valor || '').slice(0, 80);
+            actualizarResumoPagamentos();
+        }
+
+        function alterarMetodoPagamentoFecho(metodo) {
+            const painel = document.getElementById('ms-dividir-painel');
+            const dividir = metodo === 'dividir';
+            painel?.classList.toggle('hidden', !dividir);
+            if (dividir && pagamentosFecho.length === 0) adicionarMembroPagamento();
+            actualizarResumoPagamentos();
+        }
+
+        function obterPagamentoFecho() {
+            const metodo = document.getElementById('ms-metodo-pagamento')?.value || 'numerario';
+            const total = totalMesaPendente();
+            if (metodo !== 'dividir') return { metodo, metodoTexto: metodoPagamentoTexto(metodo), parcelas: [{ membro: '', valor: total, metodo, metodoTexto: metodoPagamentoTexto(metodo) }] };
+            const parcelas = pagamentosFecho.map(item => ({
+                membro: String(item.membro || '').trim(), valor: numeroSeguro(item.valor, 0),
+                metodo: item.metodo || 'numerario', metodoTexto: metodoPagamentoTexto(item.metodo || 'numerario')
+            }));
+            const distribuido = parcelas.reduce((soma, item) => soma + item.valor, 0);
+            if (!parcelas.length || parcelas.some(item => !item.membro || item.valor <= 0)) throw new Error('Preencha o nome e o valor de todos os membros.');
+            if (Math.abs(distribuido - total) > 0.005) throw new Error(`A divisão deve totalizar ${total.toFixed(2)} MT.`);
+            return { metodo, metodoTexto: 'Dividir conta', parcelas };
+        }
 
         function fecharMesaAtual() {
             if (!usuarioAtivo || acessoConfiguracaoInicialAtivo || fechoContaEmCurso || !mesaSelecionadaId) return;
@@ -2802,6 +3067,11 @@
             if (!mesa || !Array.isArray(mesa.itens) || mesa.itens.length === 0) return;
             const total = mesa.itens.reduce((acc, item) => acc + item.preco * item.qtd, 0);
             mesaPendenteFechoId = mesa.id;
+            pagamentosFecho = [];
+            const selectPagamento = document.getElementById('ms-metodo-pagamento');
+            if (selectPagamento) selectPagamento.value = 'numerario';
+            document.getElementById('ms-dividir-painel')?.classList.add('hidden');
+            document.getElementById('ms-dividir-linhas').innerHTML = '';
             const resumo = document.getElementById('ms-fecho-resumo');
             if (resumo) resumo.textContent = `Mesa: ${mesa.nome} · Total: ${total.toFixed(2)} MT. Escolha uma opção.`;
             const estado = document.getElementById('ms-fecho-estado');
@@ -2818,6 +3088,7 @@
         }
 
         async function confirmarFechoConta(imprimirDepois) {
+            if (!exigirTurnoAberto()) return;
             if (!usuarioAtivo || acessoConfiguracaoInicialAtivo || fechoContaEmCurso || !mesaPendenteFechoId) return;
             const mesa = mesas.find(m => idsIguais(m.id, mesaPendenteFechoId));
             if (!mesa || !Array.isArray(mesa.itens) || mesa.itens.length === 0) {
@@ -2833,6 +3104,15 @@
             const estado = document.getElementById('ms-fecho-estado');
             if (estado) estado.textContent = 'A fechar a conta e guardar a venda…';
 
+            let pagamento;
+            try { pagamento = obterPagamentoFecho(); }
+            catch (erroPagamento) {
+                if (estado) estado.textContent = erroPagamento.message;
+                window.MuchBarNative?.showToast(erroPagamento.message, 'error');
+                fechoContaEmCurso = false;
+                [a,b,c].forEach(btn => { if (btn) btn.disabled = false; });
+                return;
+            }
             const t = mesa.itens.reduce((acc, item) => acc + item.preco * item.qtd, 0);
             const custo = mesa.itens.reduce((acc, item) => acc + item.custo * item.qtd, 0);
             const agora = new Date();
@@ -2844,6 +3124,9 @@
                 hora: String(agora.getHours()).padStart(2,'0') + ':' + String(agora.getMinutes()).padStart(2,'0'),
                 criadaEm: agora.getTime(), dataISO: agora.toISOString(), turnoId: obterTurnoIdAtivo(agora.getTime()),
                 total: t, custoTotal: custo, lucroTotal: t-custo,
+                metodoPagamento: pagamento.metodo,
+                metodoPagamentoTexto: pagamento.metodoTexto,
+                pagamentos: pagamento.parcelas,
                 produtos: mesa.itens.map(item => ({
                     id: item.id, nome: item.nome, categoria: item.categoria, qtd: item.qtd,
                     faturadoTotal: item.preco * item.qtd, custoTotal: item.custo * item.qtd
@@ -2853,7 +3136,7 @@
             try {
                 const chaveMesa = chaveFirebaseRegisto(mesa);
                 if (!chaveMesa) throw new Error('Identificador Firebase da sala ausente.');
-                await db.ref().update({
+                await guardarMovimentoTurno({
                     [`vendas_dia/${novaVenda.id}`]: novaVenda,
                     [`mesas/${chaveMesa}`]: null
                 });
@@ -2988,11 +3271,19 @@
             const bebidas = {};
             const comidas = {};
             const entradasAgrupadas = {};
+            const pagamentos = {};
             let receitaBebidas = 0;
             let receitaComidas = 0;
             let custoBebidas = 0;
 
             vendas.forEach((venda) => {
+                const parcelas = Array.isArray(venda.pagamentos) && venda.pagamentos.length
+                    ? venda.pagamentos
+                    : [{ metodo: venda.metodoPagamento || 'numerario', metodoTexto: venda.metodoPagamentoTexto || metodoPagamentoTexto(venda.metodoPagamento || 'numerario'), valor: numeroSeguro(venda.total, 0) }];
+                parcelas.forEach((parcela) => {
+                    const nomeMetodo = String(parcela.metodoTexto || metodoPagamentoTexto(parcela.metodo || 'numerario'));
+                    pagamentos[nomeMetodo] = (pagamentos[nomeMetodo] || 0) + Math.max(0, numeroSeguro(parcela.valor, 0));
+                });
                 (venda.produtos || []).forEach((produto) => {
                     const qtd = Math.max(0, numeroSeguro(produto.qtd, 0));
                     const faturacao = Math.max(0, numeroSeguro(produto.faturadoTotal, numeroSeguro(produto.preco, 0) * qtd));
@@ -3023,6 +3314,7 @@
                 bebidas,
                 comidas,
                 entradas: entradasAgrupadas,
+                pagamentos,
                 perdas,
                 receitaBebidas,
                 receitaComidas,
@@ -3060,6 +3352,7 @@
                 bebidas: {},
                 comidas: {},
                 entradas: {},
+                pagamentos: {},
                 perdas: [],
                 receitaBebidas: 0,
                 receitaComidas: 0,
@@ -3138,6 +3431,9 @@
                 Object.entries(relatorio?.entradas || {}).forEach(([nome, quantidade]) => {
                     resultado.entradas[nome] = (resultado.entradas[nome] || 0) + Math.max(0, numeroSeguro(quantidade, 0));
                 });
+                Object.entries(relatorio?.pagamentos || {}).forEach(([metodo, valor]) => {
+                    resultado.pagamentos[metodo] = (resultado.pagamentos[metodo] || 0) + Math.max(0, numeroSeguro(valor, 0));
+                });
                 resultado.perdas.push(...(relatorio?.perdas || []));
                 resultado.receitaBebidas += Math.max(0, numeroSeguro(relatorio?.receitaBebidas, 0));
                 resultado.receitaComidas += Math.max(0, numeroSeguro(relatorio?.receitaComidas, 0));
@@ -3174,7 +3470,7 @@
             const entradasDisponiveis = unirMovimentosDetalhados('entradas', entradasTurno);
             const movimentosDetalhados = agregarMovimentos(
                 filtrarPorPeriodo(vendasDisponiveis, tipo),
-                filtrarPorPeriodo(despesasDisponiveis, tipo),
+                filtrarPorPeriodo(despesasDisponiveis.map(d=>({...d,dataRelatorioEm:dataLocalDoInput(d.dataDespesa)?.getTime() || d.dataRelatorioEm})), tipo),
                 filtrarPorPeriodo(entradasDisponiveis, tipo),
                 filtrarPorPeriodo(perdasStock, tipo)
             );
@@ -3182,13 +3478,15 @@
             const idsDetalhados = new Set(historicoDetalhado.map((arquivo) => normalizarId(arquivo.id)).filter(Boolean));
             const resumosGuardados = historicoDetalhado.map((arquivo) => arquivo.resumo).filter(Boolean);
             const resumosLegados = historicoMensal.filter((registo) =>
-                !historicoResumidoCobertoPorDetalhes(registo, idsDetalhados)
+                registo.tipo !== 'anual-consolidado' && !historicoResumidoCobertoPorDetalhes(registo, idsDetalhados)
             );
             const resumosDoPeriodo = filtrarPorPeriodo([...resumosGuardados, ...resumosLegados], tipo);
             return combinarRelatorios(movimentosDetalhados, agregarResumosHistoricos(resumosDoPeriodo));
         }
 
         function inicioTurnoAtivoEstimado() {
+            if(turnoAberto()) return numeroSeguro(turnoAtual.inicioMovimentosEm,turnoAtual.abertoEm);
+            if(turnoAtual?.estado==='fechado') return numeroSeguro(turnoAtual.fechadoEm,0);
             const timestampsAtivos = [...vendasCronologicas, ...despesasTurno, ...entradasTurno]
                 .map(timestampMovimento)
                 .filter((timestamp) => timestamp > 0);
@@ -3217,7 +3515,7 @@
                 vendasCronologicas.filter(pertenceAoTurno),
                 despesasTurno.filter(pertenceAoTurno),
                 entradasTurno.filter(pertenceAoTurno),
-                perdasStock.filter(pertenceAoTurno)
+                perdasStock.filter(p=>!p.dataTurno && pertenceAoTurno(p))
             );
         }
 
@@ -3315,7 +3613,7 @@
 
                 const descricao = document.createElement('span');
                 descricao.className = 'text-gray-300 break-words min-w-0';
-                descricao.textContent = despesa.descricao || 'Despesa sem descrição';
+                descricao.textContent = `${dataDespesaTexto(despesa)} · ${despesa.descricao || 'Despesa sem descrição'}`;
 
                 const valor = document.createElement('strong');
                 valor.className = 'font-mono text-amber-300 shrink-0';
@@ -3338,7 +3636,7 @@
         }
 
         function atualizarRelatoriosAutomaticos() {
-            if (!usuarioAtivo) return;
+            if (!temPermissaoAdministrativa()) return;
             const dados = agregarRelatorio(periodoRelatorioAtivo);
             escreverValor('dash-receita-bebidas', dados.receitaBebidas, ' MT', dados.receitaBebidasCompleta);
             escreverValor('dash-receita-comidas', dados.receitaComidas, ' MT', dados.receitaComidasCompleta);
@@ -3373,10 +3671,18 @@
                     ? '<p class="text-[11px] text-gray-600 italic">Sem entradas de stock neste período.</p>'
                     : entradas.map(([nome, qtd]) => `<div class="bg-gray-950 border border-gray-800 p-2.5 rounded-xl flex justify-between text-[11px]"><span class="text-gray-300 truncate">${nome}</span><b class="text-blue-400">+${qtd} un</b></div>`).join('');
             }
+
+            const pagamentosContainer = document.getElementById('relatorio-pagamentos-lista');
+            if (pagamentosContainer) {
+                const pagamentos = Object.entries(dados.pagamentos || {}).sort((a, b) => b[1] - a[1]);
+                pagamentosContainer.innerHTML = pagamentos.length === 0
+                    ? '<p class="text-[11px] text-gray-600 italic">Sem pagamentos registados neste período.</p>'
+                    : pagamentos.map(([metodo, valor]) => `<div class="bg-gray-950 border border-gray-800 p-2.5 rounded-xl flex justify-between text-[11px]"><span class="text-gray-300 truncate">${escaparRelatorioCaixa(metodo)}</span><b class="text-emerald-400">${numeroSeguro(valor, 0).toFixed(2)} MT</b></div>`).join('');
+            }
         }
 
         function mudarPeriodoRelatorio(tipo) {
-            if (!temPermissaoMaster()) return;
+            if (!temPermissaoAdministrativa()) return;
             if (!['turno', 'ontem', 'mes', 'todos', 'personalizado'].includes(tipo)) return;
             periodoRelatorioAtivo = tipo;
             const painelPersonalizado = document.getElementById('relatorio-periodo-personalizado');
@@ -3402,7 +3708,7 @@
         }
 
         function aplicarPeriodoPersonalizado(mostrarAviso = true) {
-            if (!temPermissaoMaster()) return;
+            if (!temPermissaoAdministrativa()) return;
             const campoInicio = document.getElementById('relatorio-data-inicio');
             const campoFim = document.getElementById('relatorio-data-fim');
             if (!campoInicio || !campoFim) return;
@@ -3442,12 +3748,12 @@
                 descricao.textContent = 'A mostrar: Turno actual — tudo o que foi registado desde o último fecho do turno.';
                 return;
             }
-            descricao.textContent = `A mostrar: ${rotuloPeriodoRelatorio()}. Os limites incluem os dias completos.`;
+            descricao.textContent = `A mostrar: ${rotuloPeriodoRelatorio()}. Despesas detalhadas com data indicada são consultadas pela data de ocorrência.`;
         }
 
         function exportarRelatorioAtual(tipo) {
-            if (!temPermissaoMaster()) {
-                return alert('Apenas o Master pode exportar relatórios.');
+            if (!temPermissaoAdministrativa()) {
+                return alert('Apenas o Admin e o Master podem exportar relatórios.');
             }
             const dados = agregarRelatorio(periodoRelatorioAtivo);
             const periodo = rotuloPeriodoRelatorio().toUpperCase();
@@ -3483,6 +3789,7 @@
         }
 
         function obterTurnoIdAtivo(fallback = Date.now()) {
+            if(turnoAberto()) return turnoAtual.id;
             const inicio = inicioTurnoAtivoEstimado();
             if (inicio > 0) return `turno_${inicio}`;
             const movimentos = [...vendasCronologicas, ...despesasTurno, ...entradasTurno]
@@ -3495,25 +3802,25 @@
         }
 
         function listarTurnosRelatorioCaixa() {
-            if (!usuarioAtivo || ['admin','master'].includes(normalizarPermissaoUsuario(usuarioAtivo))) return;
+            if (!temPermissaoTurno()) return;
             const select = document.getElementById('caixa-turno-relatorio');
             if (!select) return;
             const atualId = obterTurnoIdAtivo();
             const arquivos = obterArquivosTurnoCaixa().slice().sort((a,b) => timestampMovimento(b)-timestampMovimento(a));
             const ativos = [...vendasCronologicas, ...entradasTurno];
-            const temAtivos = ativos.some(m => !m.turnoId || String(m.turnoId) === atualId);
+            const temAtivos = turnoAberto() || ativos.length > 0;
             const opcoes = [];
             if (temAtivos) {
                 const ts = ativos.map(timestampMovimento).filter(t=>t>0);
-                const primeiro = ts.length ? Math.min(...ts) : Date.now();
+                const primeiro = turnoAberto() ? turnoAtual.abertoEm : ts.length ? Math.min(...ts) : Date.now();
                 opcoes.push({id:atualId,label:`Turno actual · ${new Date(primeiro).toLocaleString('pt-MZ')}`});
             }
             arquivos.forEach(a => {
                 const id = String(a.turnoId || a.id || '');
                 if (!id || opcoes.some(o=>o.id===id)) return;
                 const movimentos = [...(a.vendas||[]), ...(a.entradas||[])].map(timestampMovimento).filter(t=>t>0);
-                const inicio = movimentos.length ? Math.min(...movimentos) : timestampMovimento(a);
-                const fim = movimentos.length ? Math.max(...movimentos) : timestampMovimento(a);
+                const inicio = a.abertoEm || (movimentos.length ? Math.min(...movimentos) : timestampMovimento(a));
+                const fim = a.fechadoEm || (movimentos.length ? Math.max(...movimentos) : timestampMovimento(a));
                 const fmt = t => t ? new Date(t).toLocaleString('pt-MZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : 'data indisponível';
                 opcoes.push({id,label:`${a.periodo || 'Turno arquivado'} · ${fmt(inicio)} – ${fmt(fim)}`});
             });
@@ -3525,7 +3832,7 @@
         }
 
         function renderizarRelatorioTurnoCaixa() {
-            if (!usuarioAtivo || ['admin','master'].includes(normalizarPermissaoUsuario(usuarioAtivo))) return;
+            if (!temPermissaoTurno()) return;
             const select=document.getElementById('caixa-turno-relatorio');
             if(!select) return;
             const id=String(select.value||'');
@@ -3536,8 +3843,8 @@
                 entradas=Array.isArray(arquivo.entradas)?arquivo.entradas:[];
                 titulo=arquivo.periodo||'Turno arquivado';
             } else if(id && id===obterTurnoIdAtivo()) {
-                vendas=vendasCronologicas.filter(v=>!v.turnoId || String(v.turnoId)===id);
-                entradas=entradasTurno.filter(e=>!e.turnoId || String(e.turnoId)===id);
+                vendas=[...vendasCronologicas];
+                entradas=[...entradasTurno];
                 titulo='Turno actual';
             }
             vendas=vendas.filter(v=>Number(v.total)>=0).sort((a,b)=>timestampMovimento(a)-timestampMovimento(b));
@@ -3546,7 +3853,7 @@
             const valor=n=>`${numeroSeguro(n,0).toLocaleString('pt-MZ',{minimumFractionDigits:2,maximumFractionDigits:2})} MT`;
             const hora=item=>{const t=timestampMovimento(item);return t?new Date(t).toLocaleString('pt-MZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'hora indisponível';};
             const periodo=document.getElementById('caixa-turno-periodo');
-            if(periodo) periodo.textContent=id?`${titulo} · ID ${id}`:'Não existem turnos disponíveis.';
+            if(periodo) { const reg=arquivo || (turnoAberto()?turnoAtual:null); periodo.textContent=id?`${titulo} · Abertura: ${descreverResponsavelTurno(reg,'abertura')} · Fecho: ${arquivo?descreverResponsavelTurno(reg,'fecho'):'Em curso'}`:'Não existem turnos disponíveis.'; }
             document.getElementById('caixa-total-faturado').textContent=valor(total);
             document.getElementById('caixa-total-vendas').textContent=String(vendas.length);
             document.getElementById('caixa-lista-vendas').innerHTML=vendas.length?vendas.map(v=>`<article class="bg-gray-950 border border-gray-800 rounded-lg p-3 flex items-center justify-between gap-3"><div class="min-w-0"><b class="text-gray-200 block truncate">${escaparRelatorioCaixa(v.mesa||'Venda')}</b><span class="text-[10px] text-gray-500">${hora(v)} · ${escaparRelatorioCaixa(v.fechadaPor||v.abertaPor||'Operador não identificado')}</span></div><b class="font-mono text-emerald-300 whitespace-nowrap">${valor(v.total)}</b></article>`).join(''):'<p class="text-gray-500 py-2">Não existem vendas associadas a este turno.</p>';
@@ -3555,7 +3862,7 @@
         }
 
         function imprimirRelatorioTurnoCaixa() {
-            if (!usuarioAtivo || ['admin','master'].includes(normalizarPermissaoUsuario(usuarioAtivo))) return alert('Este relatório está disponível apenas para o operador de caixa.');
+            if (!temPermissaoTurno()) return alert('Consulta não autorizada.');
             const secao=document.getElementById('relatorio-diario-caixa');
             if(!secao) return;
             renderizarRelatorioTurnoCaixa();
@@ -3690,6 +3997,7 @@
                                     <div class="mt-0.5 text-[9px] font-bold tracking-wide">
                                         <span class="text-blue-400 bg-blue-950/40 px-1 rounded">Edt: ${v.abertaPor || '-'}</span>
                                         <span class="text-amber-500 bg-amber-950/40 px-1 rounded ml-1">Fch: ${v.fechadaPor || '-'}</span>
+                                        <span class="text-emerald-400 bg-emerald-950/40 px-1 rounded ml-1">Pag: ${escaparRelatorioCaixa(v.metodoPagamentoTexto || 'Não indicado')}</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5">
@@ -3725,7 +4033,7 @@
                     
                     containerDespesas.innerHTML += `
                         <div class="bg-gray-950 p-2 border border-gray-855 rounded-xl flex justify-between items-center font-mono text-[11px]">
-                            <div class="truncate pr-2"><span class="text-gray-300 font-sans">${d.descricao}</span></div>
+                            <div class="truncate pr-2"><span class="text-gray-300 font-sans">${escaparRelatorioCaixa(d.descricao)}</span><div class="text-[10px] text-gray-500">${escaparRelatorioCaixa(dataDespesaTexto(d))}</div></div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <span class="text-red-400 font-bold">${d.valor.toFixed(2)} MT</span>
                                 ${botoesDespesaAdmin}
@@ -3736,6 +4044,7 @@
         }
 
         async function reabrirMesaFechada(idVenda) {
+            if (!exigirTurnoAberto()) return;
             if (!temPermissaoMaster()) return alert("Acesso negado. Apenas o Master tem permissão para reabrir mesas.");
             if (!confirm("Pretende reabrir esta mesa? Ela voltará para o painel de mesas activas.")) return;
             const venda = vendasCronologicas.find(v => idsIguais(v.id, idVenda));
@@ -3776,6 +4085,7 @@
         }
 
         async function apagarMesaFechadaDefinitivo(idVenda) {
+            if (!exigirTurnoAberto()) return;
             if (!temPermissaoMaster()) return alert("Acesso negado. Apenas o Master tem permissão para apagar vendas.");
             if (!confirm("ATENÇÃO: apagar permanentemente esta conta fechada? A venda deixará de contar na facturação e os artigos de bebida regressarão ao stock. A mesa NÃO será reaberta. Esta acção não pode ser desfeita.")) return;
             const venda = vendasCronologicas.find(v => idsIguais(v.id, idVenda));
@@ -3808,9 +4118,21 @@
             }
         }
 
+        function dataDespesaTexto(despesa) {
+            const data = dataLocalDoInput(despesa?.dataDespesa);
+            if (data) return data.toLocaleDateString('pt-MZ');
+            const ts = Number(despesa?.dataRegistoOriginal ?? timestampMovimento(despesa));
+            return ts ? 'Registo: ' + new Date(ts).toLocaleDateString('pt-MZ') : 'Data não registada';
+        }
+
         async function adicionarDespesa() {
+            if (!exigirPermissaoAdministrativa() || !exigirTurnoAberto()) return;
             const descInp = document.getElementById('desdespesa-desc');
             const valInp = document.getElementById('despesa-valor');
+            const campoData = document.getElementById('despesa-data');
+            if(campoData) campoData.max=formatarDataInput(new Date());
+            const dataDespesa = dataLocalDoInput(campoData?.value);
+            if (!dataDespesa || dataDespesa > new Date()) return alert('Indique uma data de despesa válida, não futura.');
             const desc = descInp.value.trim();
             const val = parseFloat(valInp.value);
 
@@ -3821,23 +4143,27 @@
             const novaDesp = {
                 id: normalizarId(agora),
                 descricao: desc,
+                dataDespesa: formatarDataInput(dataDespesa),
+                turnoId: obterTurnoIdAtivo(),
                 valor: val,
                 criadaEm: agora,
                 registadaPor: usuarioAtivo ? (usuarioAtivo.nome || usuarioAtivo.username) : 'Desconhecido'
             };
             try {
-                await db.ref(`despesas/${novaDesp.id}`).set(novaDesp);
+                await guardarMovimentoTurno({[`despesas/${novaDesp.id}`]: novaDesp});
                 if (!despesasTurno.some((item) => idsIguais(item.id, novaDesp.id))) {
                     despesasTurno.push(associarChaveFirebase({ ...novaDesp }, novaDesp.id));
                 }
                 descInp.value = "";
                 valInp.value = "";
+                campoData.value = formatarDataInput(new Date());
             } catch (erro) {
                 reportarErroFirebase('registar despesa', erro);
             }
         }
 
         async function editarDespesaGeral(idDespesa) {
+            if (!exigirTurnoAberto()) return;
             if (!exigirPermissaoAdministrativa()) return;
             const despesa = despesasTurno.find(d => idsIguais(d.id, idDespesa));
             if(!despesa) return;
@@ -3847,22 +4173,27 @@
             if(isNaN(valorFormatado) || valorFormatado <= 0) return alert("Valor inválido!");
             const chaveDespesa = chaveFirebaseRegisto(despesa);
             if (!chaveDespesa) return alert('Despesa não encontrada.');
+            const dataEditada=prompt('Data da ocorrência (AAAA-MM-DD). Deixe em branco se for desconhecida:',despesa.dataDespesa||'');
+            if(dataEditada===null) return;
+            const novaData=dataEditada?dataLocalDoInput(dataEditada):null;
+            if(dataEditada && (!novaData||novaData>new Date())) return alert('Data de despesa inválida.');
             try {
-                await db.ref(`despesas/${chaveDespesa}/valor`).set(valorFormatado);
-                despesa.valor = valorFormatado;
+                await guardarMovimentoTurno({[`despesas/${chaveDespesa}/valor`]:valorFormatado,[`despesas/${chaveDespesa}/dataDespesa`]:novaData?formatarDataInput(novaData):''});
+                despesa.valor = valorFormatado; despesa.dataDespesa=novaData?formatarDataInput(novaData):'';
             } catch (erro) {
                 reportarErroFirebase('editar despesa', erro);
             }
         }
 
         async function apagarDespesaGeral(idDespesa) {
+            if (!exigirTurnoAberto()) return;
             if (!exigirPermissaoAdministrativa()) return;
             if(!confirm("Tem a certeza que deseja eliminar este gasto do turno?")) return;
             const despesa = despesasTurno.find(d => idsIguais(d.id, idDespesa));
             const chaveDespesa = chaveFirebaseRegisto(despesa);
             if (!despesa || !chaveDespesa) return alert('Despesa não encontrada.');
             try {
-                await db.ref(`despesas/${chaveDespesa}`).remove();
+                await guardarMovimentoTurno({[`despesas/${chaveDespesa}`]:null});
                 despesasTurno = despesasTurno.filter(d => !idsIguais(d.id, idDespesa));
             } catch (erro) {
                 reportarErroFirebase('eliminar despesa', erro);
@@ -3881,6 +4212,14 @@
                 total: Math.max(0, numeroSeguro(venda?.total, 0)),
                 custoTotal: Math.max(0, numeroSeguro(venda?.custoTotal, 0)),
                 lucroTotal: numeroSeguro(venda?.lucroTotal, 0),
+                metodoPagamento: String(venda?.metodoPagamento || '').slice(0, 30),
+                metodoPagamentoTexto: String(venda?.metodoPagamentoTexto || metodoPagamentoTexto(venda?.metodoPagamento)).slice(0, 50),
+                pagamentos: paraLista(venda?.pagamentos, { incluirIdDaChave: false }).map(item => ({
+                    membro: String(item?.membro || '').slice(0, 80),
+                    valor: Math.max(0, numeroSeguro(item?.valor, 0)),
+                    metodo: String(item?.metodo || '').slice(0, 30),
+                    metodoTexto: String(item?.metodoTexto || metodoPagamentoTexto(item?.metodo)).slice(0, 50)
+                })),
                 produtos: (venda?.produtos || []).map((produto) => ({
                     id: normalizarId(produto?.id),
                     nome: String(produto?.nome ?? 'Artigo').slice(0, 80),
@@ -3896,6 +4235,9 @@
             return {
                 id: normalizarId(despesa?.id),
                 descricao: String(despesa?.descricao ?? despesa?.nome ?? 'Despesa').slice(0, 120),
+                dataDespesa: String(despesa?.dataDespesa || "").slice(0,10),
+                dataRegistoOriginal: Number(despesa?.dataRegistoOriginal ?? timestampMovimento(despesa)) || 0,
+                registadaPor: String(despesa?.registadaPor || "").slice(0,80),
                 valor: Math.max(0, numeroSeguro(despesa?.valor, 0)),
                 criadaEm: timestampMovimento(despesa)
             };
@@ -3976,265 +4318,119 @@
         }
 
         function fecharTurnoGeral() {
-            if (!exigirPermissaoFechoPeriodos()) return;
-            if (mesas.length > 0) {
-                return alert(`Existem ${mesas.length} sala(s) aberta(s). Feche todas as contas antes de arquivar o turno.`);
-            }
-            if(vendasCronologicas.length === 0 && despesasTurno.length === 0) {
-                return alert("Não existem movimentos de vendas ou gastos registados para fechar o turno.");
-            }
-
-            const modal = document.getElementById('modal-fecho-turno');
-            const campoData = document.getElementById('fecho-turno-data');
-            const horaReal = document.getElementById('fecho-turno-hora-real');
-            if (!modal || !campoData) return alert('Não foi possível abrir a confirmação do fecho do turno.');
-            const agora = new Date();
-            campoData.value = sugerirDataTurno();
-            campoData.max = formatarDataInput(agora);
-            if (horaReal) {
-                horaReal.textContent = `O fecho será registado realmente em ${new Intl.DateTimeFormat('pt-MZ', {
-                    dateStyle: 'short',
-                    timeStyle: 'short'
-                }).format(agora)}.`;
-            }
+            if (!exigirTurnoAberto() || turnoOcupado) return;
+            if (mesas.length) return alert(`Existem ${mesas.length} mesa(s) aberta(s). Feche todas as contas antes de fechar o turno.`);
+            turnoConfirmacaoId=turnoAtual.id;
+            const modal=document.getElementById('modal-fecho-turno'), campo=document.getElementById('fecho-turno-data');
+            campo.value=turnoAtual.dataTurno || sugerirDataTurno();
+            campo.max=formatarDataInput(new Date());
+            document.getElementById('fecho-turno-hora-real').textContent='Fecho por: '+actorTurno().nome+' · '+formatarHoraTurno(Date.now());
             modal.classList.remove('hidden');
         }
 
         async function confirmarFechoTurnoGeral() {
-            if (!exigirPermissaoFechoPeriodos()) return;
-            if (mesas.length > 0) {
-                fecharModalFechoTurno();
-                return alert(`Existem ${mesas.length} sala(s) aberta(s). Feche todas as contas antes de arquivar o turno.`);
-            }
-            if(vendasCronologicas.length === 0 && despesasTurno.length === 0) {
-                fecharModalFechoTurno();
-                return alert("Não existem movimentos de vendas ou gastos registados para fechar o turno.");
-            }
-
-            const campoData = document.getElementById('fecho-turno-data');
-            const dataTurno = dataLocalDoInput(campoData?.value);
-            const hoje = new Date();
-            const inicioHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
-            if (!dataTurno) return alert('Escolha uma data válida para o turno.');
-            if (dataTurno.getTime() > inicioHoje.getTime()) {
-                return alert('A data do turno não pode estar no futuro.');
-            }
-
-            const dataTurnoISO = formatarDataInput(dataTurno);
-            const dataTurnoTexto = new Intl.DateTimeFormat('pt-MZ', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric'
-            }).format(dataTurno);
-            if(!confirm(`Confirma o fecho do turno atribuído ao dia ${dataTurnoTexto}? Os movimentos serão arquivados nessa data.`)) return;
-
-            const botaoConfirmar = document.getElementById('btn-confirmar-fecho-turno');
-            if (botaoConfirmar) {
-                botaoConfirmar.disabled = true;
-                botaoConfirmar.textContent = 'A fechar...';
-            }
-
-            let faturamentoTurno = vendasCronologicas.reduce((s, c) => s + c.total, 0);
-            let despesasTurnoTotal = despesasTurno.reduce((s, c) => s + c.valor, 0);
-            let custoStockTurno = vendasCronologicas.reduce((s, c) => s + (c.custoTotal || 0), 0);
-            let lucroTurno = faturamentoTurno - despesasTurnoTotal - custoStockTurno;
-            const faturamentoComidasTurno = agregarMovimentos(vendasCronologicas).receitaComidas;
-
-            let rankingComida = {};
-            let rankingBebidas = {};
-            
-            vendasCronologicas.forEach(v => {
-                (v.produtos || []).forEach(p => {
-                    const isComida = (p.categoria || '').toLowerCase().includes('comida');
-                    if (isComida) {
-                        rankingComida[p.nome] = (rankingComida[p.nome] || 0) + p.qtd;
-                    } else {
-                        rankingBebidas[p.nome] = (rankingBebidas[p.nome] || 0) + p.qtd;
-                    }
-                });
-            });
-            
-            let rankingEntradas = {};
-            entradasTurno.forEach(e => {
-                rankingEntradas[e.nome] = (rankingEntradas[e.nome] || 0) + e.qtd;
-            });
-
-            const agora = new Date();
-            const dataFechoTexto = new Intl.DateTimeFormat('pt-MZ', {
-                day: '2-digit',
-                month: '2-digit',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            }).format(agora);
-            const periodoTexto = dataTurnoTexto;
-            const idFechoTurno = obterTurnoIdAtivo(agora.getTime());
-            const despesasDetalhadas = despesasTurno.map(despesaParaHistoricoDetalhado);
-            const inicioTurno = inicioTurnoAtivoEstimado();
-            const perdasDoTurno = perdasStock.filter((perda) => timestampMovimento(perda) >= inicioTurno);
-
-            const novoRegistroHistorico = {
-                id: idFechoTurno,
-                turnoId: idFechoTurno,
-                tipo: "turno-fechado",
-                periodo: periodoTexto,
-                criadoEm: agora.getTime(),
-                fechadoEm: agora.getTime(),
-                fechoRealTexto: dataFechoTexto,
-                dataTurno: dataTurnoISO,
-                dataTurnoEm: dataTurno.getTime(),
-                fechadoPor: usuarioAtivo.nome || usuarioAtivo.username,
-                faturacao: faturamentoTurno,
-                faturacaoComidas: faturamentoComidasTurno,
-                custo: custoStockTurno,
-                despesas: despesasTurnoTotal,
-                lucro: lucroTurno,
-                comidaRanking: rankingComida,
-                bebidasRanking: rankingBebidas,
-                entradasRanking: rankingEntradas,
-                despesasDetalhadas,
-                origensDetalhadas: [idFechoTurno]
-            };
-
-            const arquivoDetalhadoTurno = {
-                id: idFechoTurno,
-                tipo: 'turno-detalhado',
-                periodo: periodoTexto,
-                criadaEm: agora.getTime(),
-                fechadoEm: agora.getTime(),
-                fechoRealTexto: dataFechoTexto,
-                dataTurno: dataTurnoISO,
-                dataTurnoEm: dataTurno.getTime(),
-                fechadoPor: usuarioAtivo.nome || usuarioAtivo.username,
-                turnoId: idFechoTurno,
-                vendas: vendasCronologicas.map(v => ({...vendaParaHistoricoDetalhado(v), turnoId: idFechoTurno})),
-                despesas: despesasDetalhadas,
-                entradas: entradasTurno.map(e => ({...entradaParaHistoricoDetalhado(e), turnoId: idFechoTurno}))
-            };
-
+            if (!exigirTurnoAberto() || turnoOcupado) return;
+            const id=turnoConfirmacaoId;
+            if(!id || turnoAtual.id!==id) { fecharModalFechoTurno(); return alert('O turno mudou. Abra novamente a confirmação.'); }
+            if(mesas.length) { fecharModalFechoTurno(); return alert('Feche todas as mesas abertas antes de fechar o turno.'); }
+            const data=dataLocalDoInput(document.getElementById('fecho-turno-data')?.value);
+            if(!data || data>new Date()) return alert('Indique uma data de turno válida, não futura.');
+            if(!confirm('Confirma o fecho e arquivo do turno?')) return;
+            const actor=actorTurno(), agora=Date.now(), dataTurnoISO=formatarDataInput(data), periodo=data.toLocaleDateString('pt-MZ');
+            const botao=document.getElementById('btn-confirmar-fecho-turno');
+            turnoOcupado=true; botao.disabled=true; botao.textContent='A fechar…'; atualizarInterfaceTurno();
             try {
-                const atualizacoesFecho = {
-                    vendas_dia: null,
-                    despesas: null,
-                    entradas_turno: null,
-                    [`historico_detalhado/${idFechoTurno}`]: arquivoDetalhadoTurno,
-                    [`historico_mes/${novoRegistroHistorico.id}`]: novoRegistroHistorico
-                };
-                perdasDoTurno.forEach((perda) => {
-                    const chavePerda = chaveFirebaseRegisto(perda);
-                    if (!chavePerda) return;
-                    atualizacoesFecho[`perdas_stock/${chavePerda}/dataTurno`] = dataTurnoISO;
-                    atualizacoesFecho[`perdas_stock/${chavePerda}/dataTurnoEm`] = dataTurno.getTime();
-                    atualizacoesFecho[`perdas_stock/${chavePerda}/turnoId`] = idFechoTurno;
+                const raiz=await transacaoRaizTurno(root=>{
+                    const estado=root[CAMINHO_TURNO];
+                    if(estado?.id!==id||estado.estado!=='aberto') throw new Error('O turno já foi fechado ou alterado.');
+                    const mesasAtuais=listaRaiz(root,'mesas',normalizarMesaRecebida,['mesas','salas']);
+                    if(mesasAtuais.length) throw new Error(`Existem ${mesasAtuais.length} mesa(s) aberta(s). Feche as contas antes de fechar o turno.`);
+                    if(root.historico_detalhado?.[id]||root.historico_mes?.[id]) throw new Error('Este turno já está arquivado.');
+                    const vendas=listaRaiz(root,'vendas_dia',normalizarVendaRecebida,['vendas_dia','vendas']);
+                    const despesas=listaRaiz(root,'despesas',normalizarDespesaDetalhada,['despesas']);
+                    const entradas=listaRaiz(root,'entradas_turno',normalizarMovimentoDatado,['entradas_turno']);
+                    const perdas=listaRaiz(root,'perdas_stock',normalizarMovimentoDatado,['perdas_stock']).filter(p=>!p.dataTurno && (p.turnoId===id || timestampMovimento(p)>=estado.inicioMovimentosEm));
+                    const agr=agregarMovimentos(vendas,despesas,entradas,perdas);
+                    const faturacao=vendas.reduce((s,v)=>s+numeroSeguro(v.total,0),0), custo=vendas.reduce((s,v)=>s+numeroSeguro(v.custoTotal,0),0);
+                    const meta={turnoId:id,abertoEm:estado.abertoEm,abertoPor:estado.abertoPor,abertoUsername:estado.abertoUsername,abertoPerfil:estado.abertoPerfil,fechadoEm:agora,fechadoPor:actor.nome,fechadoUsername:actor.username,fechadoPerfil:actor.perfil,fechoRealTexto:formatarHoraTurno(agora),dataTurno:dataTurnoISO,dataTurnoEm:data.getTime(),periodo};
+                    const ranking=items=>Object.fromEntries(Object.entries(items).map(([n,v])=>[n,v.qtd]));
+                    const despesasDetalhadas=despesas.map(despesaParaHistoricoDetalhado);
+                    const resumo={...meta,id,tipo:'turno-fechado',criadoEm:agora,faturacao,faturacaoComidas:agr.receitaComidas,custo,despesas:agr.despesasGerais,lucro:faturacao-custo-agr.despesasGerais,comidaRanking:ranking(agr.comidas),bebidasRanking:ranking(agr.bebidas),entradasRanking:agr.entradas,despesasDetalhadas,origensDetalhadas:[id]};
+                    const arquivo={...meta,id,tipo:'turno-detalhado',criadaEm:agora,vendas:vendas.map(v=>({...vendaParaHistoricoDetalhado(v),turnoId:id})),despesas:despesasDetalhadas,entradas:entradas.map(e=>({...entradaParaHistoricoDetalhado(e),turnoId:id}))};
+                    const atualizacoes={vendas_dia:null,despesas:null,entradas_turno:null,[`historico_mes/${id}`]:resumo,[`historico_detalhado/${id}`]:arquivo,[CAMINHO_TURNO]:{...estado,...meta,estado:'fechado'}};
+                    perdas.forEach(p=>{const k=chaveFirebaseRegisto(p); if(k){atualizacoes[`perdas_stock/${k}/dataTurno`]=dataTurnoISO;atualizacoes[`perdas_stock/${k}/dataTurnoEm`]=data.getTime();atualizacoes[`perdas_stock/${k}/turnoId`]=id;}});
+                    anexarEventoAuditoria(atualizacoes,'turno_fechado','Turno fechado',{turnoId:id,dataTurno:dataTurnoISO});
+                    Object.entries(atualizacoes).forEach(([k,v])=>escreverCaminhoRaiz(root,k,v));
+                    return root;
                 });
-                await db.ref().update(atualizacoesFecho);
-                perdasDoTurno.forEach((perda) => {
-                    perda.dataTurno = dataTurnoISO;
-                    perda.dataTurnoEm = dataTurno.getTime();
-                    perda.turnoId = idFechoTurno;
-                });
-                if (!historicoMensal.some((item) => idsIguais(item.id, novoRegistroHistorico.id))) {
-                    historicoMensal.push(associarChaveFirebase({ ...novoRegistroHistorico }, novoRegistroHistorico.id));
-                }
-                fecharModalFechoTurno();
-                alert(`Turno do dia ${dataTurnoTexto} arquivado com sucesso no histórico.`);
-                fecharVisualizacaoMesa();
-            } catch (erro) {
-                reportarErroFirebase('fechar turno', erro);
-            } finally {
-                if (botaoConfirmar) {
-                    botaoConfirmar.disabled = false;
-                    botaoConfirmar.textContent = 'Confirmar fecho';
-                }
-            }
+                turnoAtual=raiz[CAMINHO_TURNO]; fecharModalFechoTurno(); fecharVisualizacaoMesa();
+                alert('Turno fechado e arquivado com sucesso.');
+            } catch(erro){alert(erro.message || 'Não foi possível fechar o turno.');reportarErroFirebase('fechar turno',erro);}
+            finally{turnoOcupado=false;botao.disabled=false;botao.textContent='Confirmar fecho';atualizarInterfaceTurno();}
         }
 
-        async function fecharSemanaDefinitiva() {
-            if (!exigirPermissaoFechoPeriodos()) return;
-            let turnosParaConsolidar = historicoMensal.filter(h => h.tipo === "turno-fechado");
-            if(turnosParaConsolidar.length === 0) {
-                return alert("Não existem turnos diários no histórico para consolidar uma semana.");
+        function mesesDoResumo(reg, detalhes) {
+            if(reg.mesReferencia && /^\d{4}-(0[1-9]|1[0-2])$/.test(reg.mesReferencia)) return [reg.mesReferencia];
+            const direto=String(reg.dataTurno||'').slice(0,7);
+            if(/^\d{4}-(0[1-9]|1[0-2])$/.test(direto)) return [direto];
+            const ids=reg.origensDetalhadas||[];
+            if(ids.length){
+                const datas=ids.map(id=>detalhes.find(d=>idsIguais(d.id,id))).map(d=>d?String(d.dataTurno||d.resumo?.dataTurno||'').slice(0,7):'');
+                if(datas.every(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m))) return [...new Set(datas)];
             }
-
-            let nomeSemanaReferencia = prompt("Insira a identificação da semana (Ex: Semana 1 - Agosto):", "Semana - ");
-            if(!nomeSemanaReferencia) return;
-
-            if(!confirm(`Esta acção vai agrupar os ${turnosParaConsolidar.length} turnos soltos num Fecho Semanal Único.`)) return;
-
-            let f = turnosParaConsolidar.reduce((s, c) => s + c.faturacao, 0);
-            const faturacaoComidasCompleta = turnosParaConsolidar.every((item) => item.faturacaoComidas !== null);
-            const fComidas = faturacaoComidasCompleta
-                ? turnosParaConsolidar.reduce((s, item) => s + item.faturacaoComidas, 0)
-                : null;
-            let c = turnosParaConsolidar.reduce((s, c) => s + c.custo, 0);
-            let d = turnosParaConsolidar.reduce((s, c) => s + c.despesas, 0);
-            let l = turnosParaConsolidar.reduce((s, c) => s + c.lucro, 0);
-
-            let rankingSemanalComida = {};
-            let rankingSemanalBebidas = {};
-            
-            turnosParaConsolidar.forEach(turno => {
-                if(turno.comidaRanking) {
-                    Object.entries(turno.comidaRanking).forEach(([nome, qtd]) => {
-                        rankingSemanalComida[nome] = (rankingSemanalComida[nome] || 0) + qtd;
-                    });
-                }
-                if(turno.bebidasRanking) {
-                    Object.entries(turno.bebidasRanking).forEach(([nome, qtd]) => {
-                        rankingSemanalBebidas[nome] = (rankingSemanalBebidas[nome] || 0) + qtd;
-                    });
-                }
-            });
-            
-            let rankingSemanalEntradas = {};
-            turnosParaConsolidar.forEach(turno => {
-                if(turno.entradasRanking) {
-                    Object.entries(turno.entradasRanking).forEach(([nome, qtd]) => {
-                        rankingSemanalEntradas[nome] = (rankingSemanalEntradas[nome] || 0) + qtd;
-                    });
-                }
-            });
-
-            const atualizacoes = {};
-            const origensDetalhadas = prepararOrigensDetalhadas(turnosParaConsolidar, atualizacoes);
-            const despesasDetalhadas = turnosParaConsolidar.flatMap(despesasDetalhadasDoHistorico);
-
-            const fechoSemanal = {
-                id: "semana_" + Date.now(),
-                tipo: "semanal-consolidado",
-                periodo: nomeSemanaReferencia.trim().toUpperCase(),
-                criadoEm: Date.now(),
-                fechadoPor: usuarioAtivo.nome || usuarioAtivo.username,
-                faturacao: f,
-                faturacaoComidas: fComidas,
-                custo: c,
-                despesas: d,
-                lucro: l,
-                comidaRanking: rankingSemanalComida,
-                bebidasRanking: rankingSemanalBebidas,
-                entradasRanking: rankingSemanalEntradas,
-                despesasDetalhadas,
-                origensDetalhadas
-            };
-
-            turnosParaConsolidar.forEach((turno) => {
-                const chave = chaveFirebaseRegisto(turno);
-                if (chave) atualizacoes[`historico_mes/${chave}`] = null;
-            });
-            atualizacoes[`historico_mes/${fechoSemanal.id}`] = fechoSemanal;
-
-            try {
-                await db.ref().update(atualizacoes);
-                historicoMensal = historicoMensal
-                    .filter(h => h.tipo !== "turno-fechado" && !idsIguais(h.id, fechoSemanal.id))
-                    .concat(associarChaveFirebase({ ...fechoSemanal }, fechoSemanal.id));
-                alert(`Semana '${nomeSemanaReferencia}' fechada e arquivada com sucesso!`);
-            } catch (erro) {
-                reportarErroFirebase('fechar semana', erro);
-            }
+            if(reg.tipo==='turno-fechado' && timestampRelatorio(reg)>0) return [formatarDataInput(new Date(timestampRelatorio(reg))).slice(0,7)];
+            const legado=referenciaMes(reg);
+            return legado?[legado]:[];
         }
+        async function consolidarPeriodoV19(tipo) {
+            if(!exigirPermissaoFechoPeriodos()) return;
+            if(!turnoCarregado||!firebaseLigado||turnoAberto()||mesas.length) return alert('Feche o turno antes de consolidar o período.');
+            const hoje=formatarDataInput(new Date()).slice(0,7), semana=tipo==='semana';
+            const mes=prompt('Mês contabilístico (AAAA-MM):',hoje);
+            if(!mes || !/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)||mes>hoje) return alert('Indique um mês válido, não futuro.');
+            const nome=semana?prompt('Identificação da semana:', 'Semana - '+mes):mes;
+            if(!nome||!nome.trim()) return;
+            if(!confirm(semana?'Consolidar os turnos pendentes de '+mes+' numa semana?':'Fechar o mês '+mes+'? Apenas os movimentos desse mês serão consolidados.')) return;
+            try {
+                const actor=actorTurno(), agora=Date.now(), id=tipo+'_'+db.ref('historico_mes').push().key;
+                await transacaoRaizTurno(root=>{
+                    if(root[CAMINHO_TURNO]?.estado==='aberto'||listaRaiz(root,'mesas',normalizarMesaRecebida,['mesas','salas']).length) throw new Error('Feche o turno e as mesas primeiro.');
+                    if(['vendas_dia','despesas','entradas_turno'].some(r=>listaRaiz(root,r).length)) throw new Error('Existem movimentos pendentes. Abra e feche o turno primeiro.');
+                    const hist=listaRaiz(root,'historico_mes',normalizarHistoricoRecebido,['historico_mes']);
+                    const det=listaRaiz(root,'historico_detalhado',normalizarHistoricoDetalhadoRecebido,['historico_detalhado']);
+                    if(hist.some(h=>h.tipo==='anual-consolidado'&&h.anoReferencia===mes.slice(0,4))) throw new Error('Este ano já foi encerrado.');
+                    if(hist.some(h=>h.tipo==='mensal-consolidado'&&referenciaMes(h)===mes)) throw new Error('Este mês já foi encerrado.');
+                    const pendentes=hist.filter(h=>h.tipo==='turno-fechado'||(!semana&&h.tipo==='semanal-consolidado'));
+                    const ambiguos=pendentes.filter(h=>{const m=mesesDoResumo(h,det);return m.length===0||(m.length>1&&m.includes(mes));});
+                    if(ambiguos.length) throw new Error('Há fechos antigos sem mês identificável ou semanas de vários meses. Verifique esses registos antes de consolidar.');
+                    const itens=pendentes.filter(h=>{const m=mesesDoResumo(h,det);return m.length===1&&m[0]===mes;});
+                    if(!itens.length) throw new Error('Não há registos pendentes para '+mes+'.');
+                    const soma=c=>itens.reduce((s,h)=>s+numeroSeguro(h[c],0),0);
+                    const ranking=c=>{const r={};itens.forEach(h=>Object.entries(h[c]||{}).forEach(([k,v])=>r[k]=(r[k]||0)+numeroSeguro(v,0)));return r;};
+                    const origens=new Set(), atualizacoes={};
+                    itens.forEach(h=>{
+                        if(h.origensDetalhadas?.length) h.origensDetalhadas.forEach(x=>origens.add(x));
+                        else {
+                            origens.add(h.id);
+                            if(!det.some(x=>idsIguais(x.id,h.id))) atualizacoes[`historico_detalhado/${h.id}`]={id:h.id,tipo:'resumo-legado',criadaEm:timestampMovimento(h),resumo:resumoHistoricoParaArquivo(h)};
+                        }
+                        atualizacoes[`historico_mes/${chaveFirebaseRegisto(h)}`]=null;
+                    });
+                    const despesasDetalhadas=itens.flatMap(h=>{
+                        if(h.despesasDetalhadas?.length)return h.despesasDetalhadas;
+                        return det.filter(x=>(h.origensDetalhadas?.length?h.origensDetalhadas:[h.id]).includes(x.id)).flatMap(x=>x.despesas||[]);
+                    });
+                    atualizacoes[`historico_mes/${id}`]={id,tipo:semana?'semanal-consolidado':'mensal-consolidado',mesReferencia:mes,periodo:nome.trim().toUpperCase(),criadoEm:agora,fechadoEm:agora,fechadoPor:actor.nome,fechadoUsername:actor.username,fechadoPerfil:actor.perfil,faturacao:soma('faturacao'),faturacaoComidas:itens.every(h=>h.faturacaoComidas!==null)?soma('faturacaoComidas'):null,custo:soma('custo'),despesas:soma('despesas'),lucro:soma('lucro'),comidaRanking:ranking('comidaRanking'),bebidasRanking:ranking('bebidasRanking'),entradasRanking:ranking('entradasRanking'),despesasDetalhadas,origensDetalhadas:[...origens]};
+                    Object.entries(atualizacoes).forEach(([k,v])=>escreverCaminhoRaiz(root,k,v));
+                    return root;
+                });
+                alert((semana?'Semana':'Mês')+' fechado com sucesso.');
+            } catch(erro){alert(erro.message||'Não foi possível consolidar o período.');reportarErroFirebase('fechar '+tipo,erro);}
+        }
+        async function fecharSemanaDefinitiva(){return consolidarPeriodoV19('semana');}
 
         function atualizarTabelaMensal() {
+            if(!temPermissaoAdministrativa()) return;
             let itensCorrentes = historicoMensal.filter(h => h.tipo === "turno-fechado" || h.tipo === "semanal-consolidado");
             
             let fMes = itensCorrentes.reduce((s, c) => s + c.faturacao, 0);
@@ -4259,13 +4455,14 @@
                 .sort((a, b) => timestampRelatorio(b) - timestampRelatorio(a))
                 .forEach(h => {
                 const esConsolidadoMes = h.tipo === "mensal-consolidado";
+                const esConsolidadoAno = h.tipo === "anual-consolidado";
                 const esConsolidadoSemana = h.tipo === "semanal-consolidado";
                 
                 let cardBg = 'bg-gray-900 border-gray-800';
                 let tagIcon = '📅 Data do turno:';
                 let corIcone = 'text-gray-400';
 
-                if (esConsolidadoMes) {
+                if (esConsolidadoAno) { cardBg="bg-gray-900 border-2 border-amber-500"; tagIcon="FECHO ANUAL"; corIcone="text-amber-400"; } else if (esConsolidadoMes) {
                     cardBg = 'border-2 border-amber-500/80 bg-amber-950/20 shadow-lg shadow-amber-500/5';
                     tagIcon = '📊 [FECHO MENSAL BRUTO]';
                     corIcone = 'text-amber-400';
@@ -4275,7 +4472,7 @@
                     corIcone = 'text-blue-400';
                 }
                 
-                const blocoLucro = (perm === 'master') ? `
+                const blocoLucro = (['admin','master'].includes(perm)) ? `
                     <div class="flex justify-between items-baseline pt-1 text-[11px] border-t border-gray-800/50 mt-1">
                         <span class="text-gray-500">Lucro Líquido:</span>
                         <span class="${h.lucro >= 0 ? 'text-emerald-400':'text-red-400'} font-black font-mono">${h.lucro.toFixed(2)} MT</span>
@@ -4297,6 +4494,8 @@
                             <span class="text-[10px] font-mono font-bold text-gray-400">${h.periodo}</span>
                         </div>
                         ${blocoFechoReal}
+                        ${h.tipo==='anual-consolidado' ? `<p class="text-[10px] text-gray-400">Meses: ${escaparRelatorioCaixa(paraLista(h.mesesIncluidos,{incluirIdDaChave:false}).join(', '))} · Fechado por: ${escaparRelatorioCaixa(h.fechadoPor||'—')}</p>` : ''}
+                        ${h.tipo === "turno-fechado" ? `<p class="text-[10px] text-gray-400">Abertura: ${escaparRelatorioCaixa(descreverResponsavelTurno(h,"abertura"))}<br>Fecho: ${escaparRelatorioCaixa(descreverResponsavelTurno(h,"fecho"))}</p>` : ""}
                         <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] pt-1">
                             <div class="flex justify-between"><span class="text-gray-500">Faturação:</span><span class="text-gray-200 font-mono font-bold">${h.faturacao.toFixed(2)} MT</span></div>
                             <div class="flex justify-between"><span class="text-gray-500">Despesas:</span><span class="text-red-400 font-mono font-bold">${h.despesas.toFixed(2)} MT</span></div>
@@ -4315,91 +4514,49 @@
             });
         }
 
-        async function fecharMesDefinitivo() {
-            if (!exigirPermissaoFechoPeriodos()) return;
-            let itensParaConsolidar = historicoMensal.filter(h => h.tipo === "turno-fechado" || h.tipo === "semanal-consolidado");
-            if(itensParaConsolidar.length === 0) {
-                return alert("Não existem turnos ou semanas no histórico para consolidar um mês.");
-            }
+        async function fecharMesDefinitivo(){return consolidarPeriodoV19('mes');}
 
-            const mesesNomes = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"];
-            const mAtual = new Date();
-            let nomeMesReferencia = prompt("Insira o nome do mês a fechar:", mesesNomes[mAtual.getMonth()] + " " + mAtual.getFullYear());
-            if(!nomeMesReferencia) return;
+        function referenciaMes(registo) {
+            if(/^\d{4}-(0[1-9]|1[0-2])$/.test(registo?.mesReferencia||'')) return registo.mesReferencia;
+            const meses=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+            const texto=String(registo?.periodo||'').toUpperCase();
+            const iso=texto.match(/\b(20\d{2}-(?:0[1-9]|1[0-2]))\b/)?.[1];if(iso)return iso;
+            const ano=texto.match(/\b(20\d{2})\b/)?.[1];
+            const i=meses.findIndex(m=>texto.includes(m));
+            return ano&&i>=0?ano+'-'+String(i+1).padStart(2,'0'):'';
+        }
+        async function fecharAnoDefinitivo() {
+            if(!exigirPermissaoFechoPeriodos()) return;
+            if(!turnoCarregado||!firebaseLigado||turnoAberto()||mesas.length) return alert('Feche o turno antes de fechar o ano.');
+            const ano=prompt('Ano contabilístico a fechar (AAAA):',String(new Date().getFullYear()));
+            if(!ano||!/^20\d{2}$/.test(ano)||Number(ano)>new Date().getFullYear()) return alert('Indique um ano válido, não futuro.');
+            if(!confirm(`Fechar o ano ${ano}? Os relatórios mensais permanecem disponíveis.`)) return;
+            try{
+                const actor=actorTurno(), agora=Date.now(), id='ano_'+ano;
+                await transacaoRaizTurno(root=>{
+                    if(root[CAMINHO_TURNO]?.estado==='aberto'||listaRaiz(root,'mesas',normalizarMesaRecebida,['mesas','salas']).length) throw new Error('Feche o turno e as mesas antes de fechar o ano.');
+                    const hist=listaRaiz(root,'historico_mes',normalizarHistoricoRecebido,['historico_mes']);
+                    if(hist.some(h=>h.tipo==='anual-consolidado' && h.anoReferencia===ano)) throw new Error('Este ano já foi fechado.');
+                    if(['vendas_dia','despesas','entradas_turno'].some(r=>listaRaiz(root,r).length)) throw new Error('Existem movimentos pendentes. Feche o turno primeiro.');
+                    const det=listaRaiz(root,'historico_detalhado',normalizarHistoricoDetalhadoRecebido,['historico_detalhado']);
+                    if(hist.some(h=>{if(!['turno-fechado','semanal-consolidado'].includes(h.tipo))return false;const m=mesesDoResumo(h,det);return !m.length||m.some(x=>x.startsWith(ano+'-'));})) throw new Error('Consolide primeiro os turnos/semanas pendentes deste ano.');
 
-            if(!confirm(`⚠️ ATENÇÃO EXCLUSIVA MASTER\nEsta acção vai agrupar os ${itensParaConsolidar.length} registos (turnos e semanas) num Fecho Mensal Único definitivo e limpará a lista corrente.`)) return;
-
-            let f = itensParaConsolidar.reduce((s, c) => s + c.faturacao, 0);
-            const faturacaoComidasCompleta = itensParaConsolidar.every((item) => item.faturacaoComidas !== null);
-            const fComidas = faturacaoComidasCompleta
-                ? itensParaConsolidar.reduce((s, item) => s + item.faturacaoComidas, 0)
-                : null;
-            let c = itensParaConsolidar.reduce((s, c) => s + c.custo, 0);
-            let d = itensParaConsolidar.reduce((s, c) => s + c.despesas, 0);
-            let l = itensParaConsolidar.reduce((s, c) => s + c.lucro, 0);
-
-            let rankingMensalComida = {};
-            let rankingMensalBebidas = {};
-            
-            itensParaConsolidar.forEach(item => {
-                if(item.comidaRanking) {
-                    Object.entries(item.comidaRanking).forEach(([nome, qtd]) => {
-                        rankingMensalComida[nome] = (rankingMensalComida[nome] || 0) + qtd;
-                    });
-                }
-                if(item.bebidasRanking) {
-                    Object.entries(item.bebidasRanking).forEach(([nome, qtd]) => {
-                        rankingMensalBebidas[nome] = (rankingMensalBebidas[nome] || 0) + qtd;
-                    });
-                }
-            });
-            
-            let rankingMensalEntradas = {};
-            itensParaConsolidar.forEach(item => {
-                if(item.entradasRanking) {
-                    Object.entries(item.entradasRanking).forEach(([nome, qtd]) => {
-                        rankingMensalEntradas[nome] = (rankingMensalEntradas[nome] || 0) + qtd;
-                    });
-                }
-            });
-
-            const atualizacoes = {};
-            const origensDetalhadas = prepararOrigensDetalhadas(itensParaConsolidar, atualizacoes);
-            const despesasDetalhadas = itensParaConsolidar.flatMap(despesasDetalhadasDoHistorico);
-
-            const fechoMensal = {
-                id: "mes_" + Date.now(),
-                tipo: "mensal-consolidado",
-                periodo: nomeMesReferencia.trim().toUpperCase(),
-                criadoEm: Date.now(),
-                fechadoPor: usuarioAtivo.nome || usuarioAtivo.username,
-                faturacao: f,
-                faturacaoComidas: fComidas,
-                custo: c,
-                despesas: d,
-                lucro: l,
-                comidaRanking: rankingMensalComida,
-                bebidasRanking: rankingMensalBebidas,
-                entradasRanking: rankingMensalEntradas,
-                despesasDetalhadas,
-                origensDetalhadas
-            };
-
-            itensParaConsolidar.forEach((item) => {
-                const chave = chaveFirebaseRegisto(item);
-                if (chave) atualizacoes[`historico_mes/${chave}`] = null;
-            });
-            atualizacoes[`historico_mes/${fechoMensal.id}`] = fechoMensal;
-
-            try {
-                await db.ref().update(atualizacoes);
-                historicoMensal = historicoMensal
-                    .filter(h => h.tipo === "mensal-consolidado" && !idsIguais(h.id, fechoMensal.id))
-                    .concat(associarChaveFirebase({ ...fechoMensal }, fechoMensal.id));
-                alert(`Mês de ${nomeMesReferencia} fechado e arquivado com sucesso!`);
-            } catch (erro) {
-                reportarErroFirebase('fechar mês', erro);
-            }
+                    const mensais=hist.filter(h=>h.tipo==='mensal-consolidado');
+                    if(mensais.some(h=>!referenciaMes(h))) throw new Error('Há meses antigos sem mês/ano identificável no nome. Identifique-os antes do fecho anual.');
+                    const itens=mensais.filter(h=>referenciaMes(h).startsWith(ano+'-'));
+                    if(!itens.length) throw new Error('Não existem meses encerrados neste ano.');
+                    if(new Set(itens.map(referenciaMes)).size!==itens.length) throw new Error('Há meses duplicados. Verifique os fechos mensais.');
+                    const soma=c=>itens.reduce((s,h)=>s+numeroSeguro(h[c],0),0);
+                    const ranking=c=>{const r={}; itens.forEach(h=>Object.entries(h[c]||{}).forEach(([k,v])=>r[k]=(r[k]||0)+numeroSeguro(v,0)));return r;};
+                    const origens=[...new Set(itens.flatMap(h=>h.origensDetalhadas?.length?h.origensDetalhadas:[h.id]))];
+                    const reg={id,tipo:'anual-consolidado',anoReferencia:ano,periodo:ano,criadoEm:agora,fechadoEm:agora,fechadoPor:actor.nome,fechadoUsername:actor.username,fechadoPerfil:actor.perfil,mesesIncluidos:itens.map(referenciaMes).sort(),faturacao:soma('faturacao'),faturacaoComidas:itens.every(h=>h.faturacaoComidas!==null)?soma('faturacaoComidas'):null,custo:soma('custo'),despesas:soma('despesas'),lucro:soma('lucro'),comidaRanking:ranking('comidaRanking'),bebidasRanking:ranking('bebidasRanking'),entradasRanking:ranking('entradasRanking'),despesasDetalhadas:itens.flatMap(h=>h.despesasDetalhadas||[]),origensDetalhadas:origens};
+                    escreverCaminhoRaiz(root,`historico_mes/${id}`,reg);
+                    const audit={}; anexarEventoAuditoria(audit,'ano_fechado','Ano fechado',{ano,meses:reg.mesesIncluidos});
+                    Object.entries(audit).forEach(([k,v])=>escreverCaminhoRaiz(root,k,v));
+                    return root;
+                });
+                alert('Ano '+ano+' fechado com sucesso. Os meses foram preservados.');
+            }catch(erro){alert(erro.message||'Não foi possível fechar o ano.');reportarErroFirebase('fechar ano',erro);}
         }
 
         function despesasDetalhadasDoHistorico(item) {
@@ -4427,16 +4584,17 @@
             const item = historicoMensal.find(h => idsIguais(h.id, idCard));
             if(!item) return alert("Erro ao carregar dados do relatório para gerar o PDF!");
             
-            if (!temPermissaoMaster()) {
-                return alert('Apenas o Master pode exportar relatórios financeiros.');
+            if (!temPermissaoAdministrativa()) {
+                return alert('Apenas o Admin e o Master podem exportar relatórios financeiros.');
             }
             
             let tipoPeriodoTxt = `TURNO - ${item.periodo}`;
-            if (item.tipo === "mensal-consolidado") {
+            if (item.tipo === "anual-consolidado") { tipoPeriodoTxt = `ANUAL - ${item.periodo} · Meses: ${paraLista(item.mesesIncluidos,{incluirIdDaChave:false}).join(", ")}`; } else if (item.tipo === "mensal-consolidado") {
                 tipoPeriodoTxt = `MENSAL - ${item.periodo}`;
             } else if (item.tipo === "semanal-consolidado") {
                 tipoPeriodoTxt = `SEMANAL - ${item.periodo}`;
             }
+            if(item.tipo==="turno-fechado") tipoPeriodoTxt += "\nAbertura: "+descreverResponsavelTurno(item,"abertura")+"\nFecho: "+descreverResponsavelTurno(item,"fecho");
             const despesasDetalhadas = despesasDetalhadasDoHistorico(item);
             const totalDespesasDescritas = despesasDetalhadas.reduce((soma, despesa) => soma + despesa.valor, 0);
             const despesasDetalhadasCompletas = item.despesas - totalDespesasDescritas <= 0.005;
@@ -4509,7 +4667,7 @@
                 eixoy += 7;
             } else {
                 despesas.forEach((despesa, indice) => {
-                    const texto = `${indice + 1}. ${despesa.descricao || 'Despesa sem descrição'}: ${despesa.valor.toFixed(2)} MT`;
+                    const texto = `${indice + 1}. ${dataDespesaTexto(despesa)} · ${despesa.descricao || 'Despesa sem descrição'}: ${despesa.valor.toFixed(2)} MT`;
                     const linhas = typeof doc.splitTextToSize === 'function'
                         ? doc.splitTextToSize(texto, 178)
                         : [texto];
@@ -4679,7 +4837,7 @@
             );
             doc.text(`Gastos / Sangrias Gerais: ${despesas.toFixed(2)} MT`, 14, yFaturacao + 7);
             
-            if(temPermissaoMaster()) {
+            if(temPermissaoAdministrativa()) {
                 doc.text(`Custo Estimado de Stock: ${custo.toFixed(2)} MT`, 14, yFaturacao + 14);
                 doc.text(`Custo de Perdas / Quebras: ${numeroSeguro(perdas, 0).toFixed(2)} MT`, 14, yFaturacao + 21);
                 doc.setFont("helvetica", "bold");
@@ -4692,7 +4850,7 @@
                 );
             }
 
-            let eixoy = yFaturacao + (temPermissaoMaster() ? 40 : 20);
+            let eixoy = yFaturacao + (temPermissaoAdministrativa() ? 40 : 20);
             eixoy = desenharDespesasPDF(
                 doc,
                 despesasDetalhadas,
@@ -4765,6 +4923,7 @@
         }
 
         async function executarRestock() {
+            if (!exigirTurnoAberto()) return;
             if (!usuarioAtivo || acessoConfiguracaoInicialAtivo) return alert('Entre no sistema para registar stock.');
             const id = normalizarId(document.getElementById('restock-prod-id').value);
             const qty = parseInt(document.getElementById('restock-quantidade').value);
@@ -4811,6 +4970,7 @@
         }
 
         async function registarPerdaStock() {
+            if (!exigirTurnoAberto()) return;
             if (!usuarioAtivo || !['admin', 'master'].includes(usuarioAtivo.permissao)) {
                 return alert('Apenas Administrador ou Master pode registar perdas.');
             }
@@ -4833,6 +4993,7 @@
                 custoUnitario: produto.custo,
                 valorCusto: produto.custo * qtd,
                 criadaEm: agora,
+                turnoId: obterTurnoIdAtivo(),
                 registadaPor: usuarioAtivo.nome || usuarioAtivo.username
             };
             const chaveProduto = chaveFirebaseRegisto(produto);
@@ -5351,6 +5512,8 @@
             document.getElementById('txt-permissao').innerText = `Perfil: ${usuarioAtivo.permissao.toUpperCase()}`;
             
             aplicarRestricoesPermissao();
+            const dataDespesaCampo = document.getElementById("despesa-data");
+            if (dataDespesaCampo) { dataDespesaCampo.value = formatarDataInput(new Date()); dataDespesaCampo.max = dataDespesaCampo.value; }
             renderizarBotoesCategoriasFiltro();
             renderizarBarraSubcategoriasFiltro();
             renderizarBotoesProdutos();
@@ -5372,7 +5535,7 @@
 
         function mudarAba(idAba) {
             if (idAba === 'historico-operacional' && !temPermissaoAdministrativa()) idAba = 'home';
-            if (idAba === 'financeiro-mensal' && !temPermissaoMaster()) {
+            if (idAba === 'financeiro-mensal' && !temPermissaoAdministrativa()) {
                 idAba = 'home';
             }
             if (idAba === 'produtos' && !temPermissaoMaster() && !emConfiguracaoInicialMaster()) {
@@ -5394,7 +5557,8 @@
             const alvoBtn = document.getElementById(`btn-aba-${idAba}`);
             if(alvoEl) alvoEl.classList.remove('hidden');
             if (idAba === 'historico-operacional') void carregarHistoricoOperacional();
-            if (idAba === 'vendas-diarias') renderizarRelatorioTurnoCaixa();
+            if (idAba === 'vendas-diarias') { listarTurnosRelatorioCaixa(); atualizarInterfaceTurno(); }
+            if (idAba === 'financeiro-mensal') { atualizarTabelaMensal(); atualizarRelatoriosAutomaticos(); atualizarInterfaceTurno(); }
             if(alvoBtn) {
                 alvoBtn.classList.remove('text-gray-400');
                 alvoBtn.classList.add('bg-amber-500', 'text-gray-950', 'shadow-md');
@@ -5411,7 +5575,7 @@
                 if (evento.key === 'Enter') tentarLoginAdminMaster();
             });
             try {
-                // Actualização da v1.0.18: usar os ramos actuais sem repor dados legados automaticamente.
+                // Actualização da v1.0.20: pagamentos e divisão personalizada de contas.
             } catch (erro) {
                 reportarErroFirebase('recuperar dados anteriores', erro);
             }
@@ -5419,7 +5583,7 @@
         });
     </script>
     <script id="muchbar-recibos">
-/* Much Bar v1.0.18 — comprovativos simples de venda.
+/* Much Bar v1.0.20 — comprovativos simples de venda.
    A impressão usa o diálogo do navegador; não emite factura fiscal. */
 (() => {
   'use strict';
@@ -5436,6 +5600,11 @@
       vendaId:texto(venda.id,90), mesa:texto(venda.mesa||'Venda',65),
       data:Number.isFinite(data.getTime())?data.toLocaleString('pt-MZ'):'Data indisponível',
       fechadoPor:texto(venda.fechadaPor||'—',70), total,
+      metodoPagamento:texto(venda.metodoPagamentoTexto||venda.metodoPagamento||'Não indicado',50),
+      pagamentos:(Array.isArray(venda.pagamentos)?venda.pagamentos:[]).map(parcela=>({
+        membro:texto(parcela.membro||'Membro',70), valor:Math.max(0,Number(parcela.valor)||0),
+        metodo:texto(parcela.metodoTexto||parcela.metodo||'Não indicado',50)
+      })),
       itens:(Array.isArray(venda.produtos)?venda.produtos:[]).map(item=>({
         nome:texto(item.nome||'Artigo',90),
         qtd:Math.max(0,Number(item.qtd)||0),
@@ -5461,6 +5630,7 @@
     folha.append(criarElemento('p','',`Mesa: ${dados.mesa}`));
     folha.append(criarElemento('p','',`Data: ${dados.data}`));
     folha.append(criarElemento('p','',`Fechada por: ${dados.fechadoPor}`));
+    folha.append(criarElemento('p','',`Pagamento: ${dados.metodoPagamento}`));
     folha.append(criarElemento('hr'));
     const tab=criarElemento('table');
     const cab=criarElemento('thead');const thLinha=criarElemento('tr');
@@ -5475,6 +5645,10 @@
     tab.append(corpo);folha.append(tab);
     folha.append(criarElemento('hr'));
     folha.append(criarElemento('p','ms-r-total',`TOTAL: ${dinheiro(dados.total)}`));
+    if (dados.pagamentos.length > 1 || dados.metodoPagamento === 'Dividir conta') {
+      folha.append(criarElemento('p','ms-r-centro','DIVISÃO DA CONTA'));
+      dados.pagamentos.forEach(parcela => folha.append(criarElemento('p','',`${parcela.membro} — ${dinheiro(parcela.valor)} — ${parcela.metodo}`)));
+    }
     folha.append(criarElemento('p','ms-r-centro ms-r-fim','Obrigado pela preferência.'));
     folha.append(criarElemento('p','ms-r-centro ms-r-legal','Documento informativo. Não constitui factura fiscal.'));
     document.body.append(folha);
